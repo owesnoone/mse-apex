@@ -3,7 +3,7 @@
   <h1>MSE APEX</h1>
   <p><strong>Windows futures research, execution engineering, reconciliation, and trade review platform</strong></p>
   <p><code>C#</code> · <code>.NET Framework 4.8</code> · <code>Python</code> · <code>PowerShell</code></p>
-  <p><a href="#quick-start">Quick Start</a> · <a href="#architecture">Architecture</a> · <a href="#data-and-reconciliation">Data &amp; Reconciliation</a> · <a href="#verification">Verification</a> · <a href="#repository-structure">Repository Structure</a></p>
+  <p><a href="product/docs/reports/project-report.md">Engineering Report</a> · <a href="#quick-start">Quick Start</a> · <a href="#architecture">Architecture</a> · <a href="#data-and-reconciliation">Data &amp; Reconciliation</a> · <a href="#verification">Verification</a> · <a href="#repository-structure">Repository Structure</a></p>
 </div>
 
 ---
@@ -11,6 +11,20 @@
 MSE APEX unifies market research, edge discovery, risk and capital policy gates, Windows execution services, exchange reconciliation, and an interactive Trade Review dashboard in a single codebase.
 
 ![MSE APEX Trade Review dashboard showing cumulative P&L, closed fills, carry estimates, and exchange reconciliation](product/docs/applications/screenshots/trade-review.png)
+
+## Engineering Case Study
+
+**From autonomous operation to an evidence-based shutdown.**
+
+MSE APEX was originally developed as an end-to-end financial research and execution system. Its most important historical result was identifying insufficient statistical evidence to scale the tested strategy — and documenting the measurement failures and operational safeguards that led to that decision.
+
+| Historical commits | Registered research trials | Reported live-account trades | Market symbols |
+| :---: | :---: | :---: | :---: |
+| **813** | **5,551** | **614** | **839** |
+
+The historical report covers system design, data engineering, statistical validation, exchange reconciliation, incident analysis and controlled decommissioning. These author-reported September 2026 figures describe the historical project, not the current public checkout; historical account logs are not distributed. Current build and offline-test evidence is listed under [Verification](#verification).
+
+**[Read the full English project report →](product/docs/reports/project-report.md)**
 
 ## Key Capabilities
 
