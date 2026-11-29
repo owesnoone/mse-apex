@@ -1,199 +1,219 @@
-# APEX — автономная торговая система на криптофьючерсах
+# MSE APEX — Engineering Project Report
 
-**Отчёт о проекте. Составлен 2 сентября 2026 года, в день остановки системы.**
+**Design, implementation, empirical evaluation and controlled decommissioning of an autonomous cryptocurrency futures trading system**
 
----
+Historical project report · 2 September 2026  
+English portfolio edition · 29 November 2026
 
-## Коротко
+[Project overview](../../../README.md) · [Architecture](../architecture/system-overview.md) · [Verification](../verification/windows/README.md) · [Trade Review](../applications/trade-review.md)
 
-Построена и выведена на реальные деньги полностью автономная торговая система для бессрочных фьючерсов Binance: собственный исполнительный движок на C#, отдельный исследовательский стенд на Python, конвейер развёртывания, круглосуточная эксплуатация без участия человека.
+> **Scope and evidence.** This is an edited English translation of the original September project report, not a new independent audit or a translation of the separate 111-page extended report. Figures below are historical findings reported by the project author; they do not describe the size or current live status of this public checkout. Current offline verification is documented separately. Historical account data and credentials are not included. This report is not investment advice or a claim of demonstrated profitability.
 
-Система проработала на реальном счёте, совершила 614 сделок и была **остановлена по результатам собственных измерений**: аппарат, построенный внутри проекта для проверки гипотез, в итоге доказал, что торговой закономерности, на которой система стояла, статистически недостаточно для масштабирования.
+## Abstract
 
-**Это не отчёт об успехе и не отчёт о провале. Это отчёт о корректно проведённом опровержении** — и именно в этом его ценность как инженерной работы. Проект дал точный отрицательный ответ на дорогой вопрос, причём дал его собственными руками, а не потерей денег.
+MSE APEX was designed, implemented and deployed as an autonomous trading system for Binance perpetual futures, with a C# execution engine, an independently implemented Python research environment, an automated deployment pipeline and unattended operation.
 
----
+The historical report records 614 live-account trades. The system was decommissioned after its own measurement framework indicated that the statistical evidence for the underlying trading effect was insufficient to justify scaling.
 
-## 1. Масштаб
+The main result is neither a claim of commercial success nor a claim that all trading strategies are ineffective. It is a documented negative finding within the tested search space, and an engineering demonstration of how a system can detect measurement defects, challenge its own hypotheses and support an evidence-based decision to stop.
 
-| | |
-|---|---|
-| Коммитов в истории | **813** |
-| Исполнительный движок (C#) | **226 файлов, 170 098 строк** |
-| Исследовательский стенд (Python) | **54 скрипта, 15 107 строк** |
-| Архитектурная документация | **15 документов, 4 867 строк** |
-| Проверенных гипотез в реестре испытаний | **5 551** |
-| Из них уникальных формулировок | **1 940**, из 18 независимых источников |
-| Вердиктов «отклонено» | **3 695** |
-| Торговая вселенная | **839 символов** |
-| Сделок на реальном счёте | **614** (из них 226 атрибутированы живому эджу) |
-| Событий исполнения заявок | **3 499** |
-| Период живой торговли | **26 июля — 1 сентября 2026** |
+## 1. Project scale
 
----
+| Historical metric | Reported value |
+| --- | ---: |
+| Commits | 813 |
+| C# execution engine | 226 files; 170,098 lines |
+| Python research environment | 54 scripts; 15,107 lines |
+| Architecture documentation | 15 documents; 4,867 lines |
+| Registered trials | 5,551 |
+| Unique hypothesis formulations | 1,940 across 18 sources |
+| Rejected verdicts | 3,695 |
+| Trading universe | 839 symbols |
+| Live-account trades | 614; 226 attributed to the live edge |
+| Order execution events | 3,499 |
+| Live trading period in the short report | 26 July–1 September 2026 |
 
-## 2. Архитектура
+The extended historical report gives a different starting date (23 July). The short report's date is retained here; the discrepancy requires reconciliation against primary logs. Trial counts are not counts of independent experiments, and lines of code are a scale metric rather than a quality metric.
 
-**Исполнительный слой (C#, .NET).** Две службы Windows, работающие непрерывно: быстрый цикл принятия решений и цикл сверки с биржей. Внутри — маршрутизация сигналов, размер позиции с учётом корреляций между открытыми позициями, контроль валовой экспозиции, нейтральность книги по сторонам, катастрофический стоп, реконструкция «осиротевших» позиций после перезапуска, журнал заявок с хеш-цепочкой для доказательства целостности.
+## 2. System architecture
 
-**Исследовательский слой (Python).** Полностью независимая реализация той же торговой логики, специально написанная так, чтобы её выводы можно было противопоставить движку. Бэктест на 27 кварталах истории, симулятор счёта, воспроизводящий реальный размер позиции, биржевой минимум лота и слоты, — и набор статистических инструментов, описанный в разделе 4.
-
-**Данные.** Собственные коллекторы и кэши: ставки фандинга, свечи, марк-цена, открытый интерес, стакан, ликвидации, премиум-индекс, данные Bybit и OKX, опционы Deribit. История доведена назад до первого квартала 2020 года.
-
-**Эксплуатация.** Конвейер развёртывания одной командой, сторож развёртывания, проверка целостности данных по расписанию, ежедневная сверка живого счёта с моделью, телеметрия, аварийный выключатель в виде файла, который оператор создаёт руками.
-
----
-
-## 3. Живая эксплуатация на реальных деньгах
-
-Система торговала на реальном счёте Binance Futures. Не имитация, не бумажная торговля — настоящие деньги, настоящие комиссии, настоящее проскальзывание.
-
-**Инженерные решения, принятые именно потому, что деньги настоящие:**
-
-**Аварийное вооружение файлом.** Реальная торговля включается только при наличии файла с точным токеном-подтверждением, созданного оператором вручную. Не настройкой в конфиге — настройку правит кто угодно, и она тихо переживает развёртывания. Не константой в коде — тогда включение и выключение реальных денег становится решением программиста, а не владельца счёта. Файл, который можно удалить за секунду, — единственная форма, при которой ответ на вопрос «должны ли сейчас деньги быть под риском» остаётся у владельца.
-
-**Разделение двух разрешений.** Вооружение разрешает *торговать*, но не разрешает *размер*: максимальный номинал зашит в код, и никакой конфиг или файл его не поднимет. Осторожный первый шаг не должен незаметно превращаться в полноразмерный.
-
-**Автоматический выключатель по просадке** с высшей точкой капитала и порогом в 30%: при достижении новые входы прекращаются.
-
-**Внешняя сверка.** Внутренний журнал ежедневно сравнивается с тем, что реально держит биржа. Расхождение измеряется в базисных пунктах на сделку и выносится в предупреждение. Это единственный способ поймать ошибку, которую внутренние приборы не видят, потому что все они читают один и тот же источник.
-
-**Цепочка целостности журнала.** Каждая запись о закрытой сделке содержит хеш предыдущей. Разрыв цепочки означает потерю или подмену записи и обнаруживается автоматически.
-
----
-
-## 4. Исследовательский аппарат — главное, что здесь построено
-
-Основная ценность проекта — не стратегия, а прибор, который умеет отличать находку от самообмана. Он несколько раз ловил результаты, которые выглядели открытием и открытием не были — включая результаты, полученные в последний день работы.
-
-**Реестр испытаний.** Каждая проверенная гипотеза записывается. Порог значимости не берётся из учебника, а **растёт по мере того, как мы смотрим**: чем больше гипотез проверено, тем выше планка, которую должна взять следующая. Проверить двадцать гипотез при пороге t=1.96 — значит гарантированно получить одно «открытие» по чистой случайности.
-
-**Эмпирический нуль вместо формулы.** Аналитическая поправка предполагает независимость испытаний, а они зависимы: 412 признаков на одной конструкции с взаимной корреляцией доходностей 0.33–0.75. Поэтому нулевое распределение **измеряется**: связь между признаком и будущей доходностью уничтожается перестановкой, весь поиск прогоняется по обломкам, записывается лучший найденный результат — и так двести раз. Итоговое распределение показывает, как выглядит «лучшее из этого поиска», когда искать заведомо нечего. Настоящий результат обязан побить это распределение, а не формулу.
-
-**Разделение уровней статистики.** Величина, измеренная на корзине, и величина, измеренная на счёте, — разные величины. Счётная прошла через издержки, ограничение по слотам, размер позиции и правило нейтральности, и каждое из них снимает часть сигнала. Смешение уровней было обнаружено и исправлено: планка 3.38 относилась к корзине, а применялась к счёту.
-
-**Каждый кандидат судится собственным нулём.** Обнаружено в последний день и оказалось важнее всего остального: t-статистика — это отношение, знаменатель которого зависит от того, сколько позиций держит книга. Стратегия, торгующая меньшим числом имён, производит больший t из ничего. Все сравнения кандидатов между собой частично читали этот артефакт.
-
-**Разложение по кварталам и порог концентрации.** Результат, у которого больше 40% суммарной доходности приходит из одного квартала, отклоняется независимо от общей статистики. Эта проверка убила все шестнадцать режимных фильтров, фильтр по обороту открытого интереса и возрастные когорты.
-
-**Живой контрольный шов.** Модель и счёт сравниваются на одних и тех же сделках, попарно, а не по средним. Разница раскладывается на цену и переносную плату отдельно — общая сумма не поддаётся отладке.
-
-**Предзарегистрированные критерии.** Полосы допустимых значений для живого испытания зафиксированы **до** его начала и намеренно не пересчитывались по ходу: пересчёт на видимой выборке подгоняет критерий под данные, которые он должен судить.
-
----
-
-## 5. Дефекты, пойманные собственными приборами
-
-Ниже — реальные ошибки измерения, найденные внутри проекта. Каждая из них производила правдоподобные числа, и каждая была бы принята за результат, если бы её не поймали. Это самая содержательная часть отчёта.
-
-**Заглядывание в будущее, замаскированное под открытие.** Признак по открытому интересу дал t = 28.1, шестнадцать признаков проходили все дешёвые проверки, 11 кварталов из 11. Причина: бакеты хранились по времени *начала*, поэтому признак на момент t строился из данных от t до t+8 часов. Поймала это не проверка, а **отношение**: живой эдж на том же экране даёт t = 3.37, и позиционный признак, в восемь раз превосходящий действующий, — это сломанный прибор, а не находка.
-
-**То же самое на базисной торговле.** Вход в тот же бар, где наблюдается расширение базиса, давал t = 107 и 27 положительных кварталов из 27. Сдвиг входа на один бар назад переворачивает результат в минус.
-
-**Тихая потеря 85% вселенной.** Кэш ставок фандинга хранил три несовместимых формата строк. Парсер читал колонки по позиции и глотал исключение — 513 файлов из 605 просто не существовали для всех бэктестов. Ни ошибки, ни предупреждения.
-
-**Мёртвый кэш марк-цены.** Серия, против которой срабатывает катастрофический стоп, не обновлялась 331 час. Стоп при этом «работал» — просто никогда не срабатывал. Все свипы параметров той эпохи (32% всего реестра) оказались проведены с фактически отключённым стопом.
-
-**Размер позиции завышен на 13%.** Потолок валовой экспозиции моделировался как *отказ* от входа, тогда как реальная система *масштабирует* размер. Каждое счётное число, полученное до обнаружения, было посчитано с позициями на 13% больше реальных.
-
-**Проскальзывание стопа измерено не там.** Константа была снята при ширине стопа 75 базисных пунктов, а живой стоп — 1600. Это не экстраполяция, это подмена: стоп в 75 пунктов срабатывает от шума в стакане, стоп в 1600 — от настоящего направленного движения. Измерение на правильной ширине изменило доходность модели с 53% до 40% годовых.
-
-**Переносная плата завышена в 2.4 раза при построчном чтении кэша.** Кэш смешивает архив расчётов со *снимками* текущей ставки, которые коллектор пишет со своей частотой опроса. Суммировать строки — очевидное действие и неверное. Поймано сверкой с биржевым журналом: биржа списала 48.5 базисных пунктов, построчная сумма дала 117.5.
-
-**Вердикт, зависящий от даты обрыва данных.** Одна и та же конфигурация на одной и той же истории даёт t от 1.015 до 1.320 в зависимости только от того, каким днём оборвать выборку. Опубликованная вероятность 0.055 оказалась вероятностью *на конкретную дату*, а не вердиктом.
-
-**Тревога, которая была неверным вопросом.** Разрыв в 65 базисных пунктов между моделью и счётом выглядел систематической ошибкой ценообразования. Разложение на 158 парных сделках показало: на обычных сделках модель права, а весь разрыв — это пять сделок, которые модель закрыла по стопу, а счёт досидел до конца. Ложный стоп в модели — это не неверно оценённая сделка, это **другая сделка**.
-
-**Дефект аварийного выключателя, найденный при остановке системы.** Комментарий к арм-файлу утверждал, что его удаление останавливает *входы*. На деле проверка стоит выше прохода управления выходами и выходит из всего метода: удаление файла останавливает ещё и стопы, и закрытие по истечении срока. Снятие файла при непустой книге — не остановка, а книга без управления. Обнаружено при чтении кода перед самым выполнением этого действия.
-
----
-
-## 6. Что было измерено и закрыто
-
-Каждая строка ниже — не предположение, а измерение с числом, записанное так, чтобы его не проверяли повторно.
-
-**Параметры действующей стратегии.** Порог, срок удержания, ширина стопа и риск на позицию — четыре оси, шестнадцать конфигураций, все подтверждают развёрнутые значения. Запаса для подкрутки нет.
-
-**Вселенная.** Сужение по обороту и по возрасту листинга — закрыто отрицательно. Широкая вселенная измеряется лучше валидированного узкого набора.
-
-**Возраст листинга.** Три независимых подхода, все закрыты: когортный спред даёт −19% годовых на счёте; поиск внутри когорты отказан по мощности до постройки — когорта становится ранжируемой только с 2024 года, значит статистики хватит примерно к 2028; полоса 30–90 дней как фильтр не проходит собственный нуль.
-
-**Микроструктура.** Стакан, поток заявок, ликвидации, суб-восьмичасовой открытый интерес — 26 гипотез, ноль выживших, 24 ниже порога издержек.
-
-**Другие площадки.** Bybit и OKX как источник ценовой конвергенции — мертво. Как источник разницы фандинга — реально исторически и **уже съедено**: с 2023 года по 2026-й доходность монотонно падает и последние два квартала отрицательна. Это выглядит как арбитраж, выеденный капиталом, изнутри.
-
-**Другие инструменты.** Инверсные контракты COIN-M: t = −0.72 **до** вычета издержек, то есть сигнал смотрит в другую сторону. Квартальные фьючерсы против бессрочных: базис почти точно повторяет фандинг, нетто −1.33% годовых по BTC и −2.26% по ETH — рынок оценивает это эффективно.
-
-**Горизонты.** Впервые просмотрены выше 80 часов: плато нет, каждый пик — один квартал.
-
----
-
-## 7. Финальный диагноз
-
-К концу проекта стало возможным сформулировать, **почему** 5 551 испытание дало один пограничный результат. Ответ помещается в одну строку.
-
-Для стратегии, держащей позицию `h` часов на календаре длиной `N`:
-
-```
-годовой t  =  (√N / σ) · (μ − c/h)
+```mermaid
+flowchart LR
+    D[Market data and collectors] --> R[Independent Python research]
+    R --> P[Strategy and risk policies]
+    P --> E[C# execution engine]
+    D --> E
+    E --> X[Exchange adapter]
+    X --> J[Trade journal and reconciliation]
+    J --> V[Trade Review and operator telemetry]
+    J --> R
 ```
 
-где `μ` — снос в час, `σ` — волатильность позиции, `c` — издержка полного оборота.
+**Execution layer — C# and .NET.** Two continuously running Windows services handled the fast decision cycle and exchange reconciliation. Responsibilities included signal routing, correlation-aware position sizing, gross exposure limits, side neutrality, catastrophic stops, orphaned-position recovery after restart, and hash-linked journal records for integrity checks.
 
-- `N` — календарное время, его нельзя купить;
-- `c/h` уже мало на сроке 48 часов, а укорачивание срока делает хуже;
-- **`μ` — это то, что искали все 5 551 раз**;
-- **`σ` — единственный множительный рычаг в выражении, и за него не дёрнули ни разу.**
+**Research layer — Python.** An independent implementation of the trading logic made it possible to compare research conclusions with the execution engine. The research framework covered 27 historical quarters, simulated account position sizes, exchange minimum order sizes and available position slots, and supported the statistical controls described in Section 4.
 
-Разброс действующей стратегии — 1 984 базисных пункта на сделку при среднем 44. **Уполовинить знаменатель стоит ровно столько же, сколько удвоить эдж, — но не требует ничего предсказывать.**
+**Data layer.** Custom collectors and caches covered funding rates, candles, mark prices, open interest, order books, liquidations, premium indices, Bybit and OKX data, and Deribit options. Historical coverage extended back to the first quarter of 2020.
 
-Проверка диагноза заняла один день и дала результат. Пара бессрочных контрактов на **одну и ту же монету, но с разной валютой котировки** (USDT против USDC) имеет корреляцию ног 0.9973 и остаточный шум 35.6 базисных пунктов против 1 984 — знаменатель меньше в 56 раз. Ни одно из 5 551 испытания не касалось валюты котировки.
+**Operations.** The operational system included one-command deployment, a deployment watchdog, scheduled data-integrity checks, daily model-to-account reconciliation, telemetry and operator-controlled live-trading authorization.
 
-Разница фандинга между такими парами: **+0.098 базисных пункта на расчёт, t = 27.4 на 112 914 сверенных по времени точках, девять положительных кварталов из одиннадцати.** Три проверки на артефакт пройдены. Первая версия оценки дала коэффициент Шарпа 2.49 — и это оказался отбор внутри выборки; после устранения структура даёт около 2% годовых на номинал при удержании в полгода.
+For the current implementation, see the [system overview](../architecture/system-overview.md) and [historical data guide](../architecture/binance-vision-historical-data-guide.md).
 
-**И честная переоценка того, чем это является.** Позиция структурно стоит в шорте по привязке USDC: при отклонении привязки на 4% — худшем устойчивом за семь лет — она теряет около 4.2% номинала, то есть два года собственной доходности за один уикенд. **Это не найденная неэффективность, это премия за хвостовой риск.** Причём выборка, на которой всё измерено, событие, которому подвержена, ни разу не содержала: с января 2024 года стандартное отклонение привязки — 5.7 базисных пункта.
+## 3. Live-account operation and engineering controls
 
-**Итоговый вывод по действующей стратегии.** Весь её обещанный доход — это разница между стоп-рейтом 17.4% и 19.4%. Один процентный пункт стоп-рейта стоит 21.4 базисных пункта на сделку, а вся модельная прибыль — 44. При имеющемся числе сделок стандартная ошибка стоп-рейта составляет 2.87 пункта, то есть **эдж меньше одной стандартной ошибки единственной величины, которая его определяет**. Чтобы разрешить два пункта, нужно около 6 400 сделок — порядка 26 месяцев.
+The system traded on a real Binance Futures account, subject to actual fees and slippage. The following controls were designed for that environment.
 
----
+- **Explicit live authorization.** An operator-created authorization file was required for live trading. Unlike a persistent configuration setting or a compile-time constant, a separate operator-controlled mechanism was intended to make the decision to expose funds explicit and reversible. Section 5 documents an important defect in the original implementation.
+- **Separation of permissions.** Authorization to trade did not authorize an increase in order size. A hard-coded maximum notional constrained the initial deployment independently of configuration.
+- **Drawdown circuit breaker.** The historical design used a high-water mark and a 30% drawdown threshold to block new entries.
+- **External reconciliation.** Daily comparison of the internal journal with exchange records measured discrepancies in basis points per trade and generated warnings. This independent reference helped detect errors that internally consistent telemetry could miss.
+- **Journal integrity.** Each closed-trade record included the preceding record's hash. A broken chain was detectable as an integrity violation. This provides tamper evidence under appropriate trust assumptions, not proof against an attacker able to rewrite the entire chain.
 
-## 8. Как проект был закрыт
+These historical controls should not be interpreted as a guarantee of present production readiness.
 
-Закрытие проведено как инженерная операция, а не как удаление папки.
+## 4. Research methodology and statistical discipline
 
-Порядок был определён чтением кода: сначала расформирование книги, затем снятие вооружения, затем остановка служб — потому что обратный порядок оставил бы открытые позиции без стопов. Именно при этой проверке и был найден дефект аварийного выключателя, описанный в разделе 5.
+The primary research contribution was a measurement framework intended to separate genuine effects from artifacts.
 
-Выполнено: остановлены и удалены обе службы Windows, удалены все 14 задач планировщика, снят арм-файл реальных денег, проверены все механизмы автозапуска Windows — службы по пути к бинарнику, задачи по команде запуска, ключи `Run` и `RunOnce` в обеих ветках и обеих разрядностях, постоянные подписки WMI, подмена оболочки Winlogon, папки автозагрузки. Везде ноль. Данные удалены с рабочего диска и с внешнего носителя.
+### 4.1 Trial registry and multiple testing
 
-Сохранён этот архив: исходный код, исследовательские скрипты, вся документация, полный журнал живых сделок и заявок, реестр из 5 551 испытания и текстовая история 813 коммитов. Ключи биржи в архив намеренно не включены.
+Every tested hypothesis was recorded. The acceptance threshold increased as the search expanded rather than remaining fixed at a conventional significance level. For example, under 20 independent true null hypotheses and a 5% per-test error rate, the expected number of false positives is one; the probability of at least one is approximately 64%, not a certainty. Dependence changes that probability.
 
----
+### 4.2 Empirical null distribution
 
-## 9. Что эта работа демонстрирует
+The feature search was dependent: 412 features were evaluated on a common construction, with reported return correlations of 0.33–0.75. The project therefore estimated a null distribution empirically by permuting the feature–future-return relationship, rerunning the search, and retaining the maximum result. Two hundred repetitions provided a reference for the strongest result obtainable under the chosen null procedure.
 
-**Полный цикл в одиночку.** От сбора данных и исследования до исполнительного движка, развёртывания, круглосуточной эксплуатации и управляемого вывода из эксплуатации, на реальных деньгах.
+The validity of this method depends on the permutation design preserving relevant time-series and cross-sectional dependence. Two hundred repetitions also limit tail-resolution precision.
 
-**Статистическая дисциплина в предметной области, где её почти нет.** Реестр испытаний с растущей планкой, эмпирический нуль вместо формулы, разделение уровней измерения, предзарегистрированные критерии, порог концентрации, попарное сравнение вместо разности средних.
+### 4.3 Distinguishing measurement levels
 
-**Способность опровергать собственную работу.** Десяток измерительных дефектов найден внутри проекта, а не снаружи. Несколько из них — в тот же день, когда были получены обнадёживающие числа. Последний из них опроверг гипотезу, выдвинутую за час до этого, и был опубликован в документации с той же подробностью, что и находки.
+Basket-level and account-level statistics are not interchangeable. Account returns include execution costs, position slots, sizing constraints and side-neutrality rules. The project discovered and corrected an error in which a threshold of 3.38 calibrated at basket level had been applied to account-level statistics.
 
-**Инженерная работа с необратимыми действиями.** Разделение разрешения «торговать» и разрешения «размер». Аварийный выключатель в форме, оставляющей решение владельцу. Хеш-цепочка журнала. Внешняя сверка как единственный способ поймать то, что внутренние приборы согласованно не видят. Отказ по умолчанию при нечитаемом состоянии — с реальной money-ошибкой, показавшей цену противоположного выбора.
+### 4.4 Candidate-specific nulls
 
-**Умение остановиться на отрицательном результате.** Проект закрыт не потому, что кончились деньги или силы, а потому, что собственные измерения показали: пространство поиска исчерпано структурно, а потолок бизнеса при доступном капитале составляет порядка пятидесяти тысяч долларов в год и висит на эдже, который измерения не подтверждают. Решение принято на числах.
+The final research day exposed a comparison artifact: the denominator of the t-statistic depended on the number of positions held. A narrower portfolio could display a higher statistic without a correspondingly stronger economic effect. Candidate-specific nulls were therefore needed to make comparisons meaningful.
 
----
+### 4.5 Temporal concentration
 
-## Приложение: где что лежит в архиве
+A candidate was rejected if more than 40% of total returns arose in a single quarter, regardless of its aggregate statistic. This heuristic rejected all sixteen regime filters, the open-interest turnover filter and listing-age cohorts.
 
-| Путь | Содержимое |
-|---|---|
-| `product/source/` | Исполнительный движок, C#, 226 файлов |
-| `product/research/` | Исследовательский стенд, Python, 54 скрипта |
-| `product/docs/architecture/` | 15 архитектурных документов |
-| `product/docs/architecture/measured-surface.md` | **Главный документ проекта** — всё, что измерено, с числами и датами |
-| `runtime/live/mainnet/closed_trades.jsonl` | Полный журнал живых сделок |
-| `runtime/live/mainnet/el_fill_events.jsonl` | 3 499 событий исполнения заявок |
-| `storage/research/trials_ledger.jsonl` | Реестр 5 551 проверенной гипотезы |
-| `storage/research/` | Отчёты сверок, калибровки издержек, критерии |
-| `GIT_HISTORY.txt` | История 813 коммитов с полными сообщениями |
-| `product/docs/runbooks/` | Регламенты развёртывания и эксплуатации |
+### 4.6 Paired live reconciliation
+
+Model and account performance were compared trade by trade rather than only through aggregate averages. Differences were decomposed into price effects and funding or carry effects to identify their sources.
+
+### 4.7 Preregistered acceptance criteria
+
+Acceptance bands for live testing were fixed before the trial and deliberately not recalculated during it. Changing criteria after observing the evaluation sample would risk fitting the test to the data it was meant to judge.
+
+## 5. Measurement defects discovered during the project
+
+Several errors initially generated plausible or unusually promising results. The project recorded them rather than treating them as successful findings.
+
+| Finding | Historical evidence | Interpretation |
+| --- | --- | --- |
+| Open-interest look-ahead bias | t = 28.1; 16 features appeared to pass preliminary checks across 11/11 quarters | Buckets were timestamped at the beginning of an eight-hour interval, allowing information after the decision timestamp into the feature. The unusually large effect relative to the live edge (t = 3.37) triggered investigation. |
+| Basis-trading timing leakage | t = 107; 27/27 positive quarters | Entering on the same bar used to observe basis expansion contaminated the result. Shifting the entry timing by one bar reversed its sign. |
+| Silent universe loss | 513 of 605 funding-cache files omitted | Three incompatible row formats and swallowed parsing exceptions silently excluded approximately 85% of files. |
+| Stale mark-price cache | 331 hours without refresh; affected parameter sweeps represented 32% of the registry | The simulated catastrophic stop effectively never triggered because its reference series was stale. |
+| Position-size mismatch | Simulated positions approximately 13% larger | The model rejected entries at the gross-exposure cap, whereas live execution scaled their sizes. |
+| Stop-slippage calibration mismatch | 75 bps calibration versus 1,600 bps live stop; modeled annual return changed from 53% to 40% | Slippage observed under a narrow stop was not representative of the wider stop's market conditions. These are model estimates, not realized returns. |
+| Funding double counting | 117.5 bps from cache rows versus 48.5 bps in exchange records | The cache mixed settlement records with sampled rate snapshots. Summing both overestimated carry by approximately 2.4 times. |
+| End-date sensitivity | t ranged from 1.015 to 1.320; reported p = 0.055 was cutoff-specific | The apparent verdict depended on where the data sample ended. |
+| Misleading reconciliation alert | 65 bps gap across 158 matched trades; five divergent stop exits explained the gap | The model and account had taken different exit paths, not simply priced the same trades differently. |
+| Shutdown control defect | Removing authorization blocked both entry and exit management | Code inspection before decommissioning revealed that the gate returned before exit handling. Removing authorization with open positions could leave them unmanaged. |
+
+The general lesson is that valid-looking output is not evidence of valid measurement. Timestamp semantics, data completeness, freshness, execution equivalence and independent reconciliation are part of the experimental design.
+
+## 6. Research directions evaluated and closed
+
+The historical report recorded the following measured outcomes to avoid repeatedly revisiting rejected directions.
+
+- **Deployed parameters:** sixteen configurations across entry threshold, holding period, stop width and position risk supported the deployed settings within the tested grid. No reliable tuning improvement was identified.
+- **Trading universe:** restrictions based on turnover and listing age were rejected; the tested broad universe performed better than the validated narrow alternatives.
+- **Listing age:** three approaches were closed. A cohort spread showed a modeled annualized account return of −19%; an within-cohort search was rejected on power grounds because rankings only became available in 2024, with adequate evidence estimated around 2028; the 30–90-day filter failed its own null comparison.
+- **Microstructure:** order book, order flow, liquidations and sub-eight-hour open interest produced 26 hypotheses, none accepted and 24 below the estimated transaction-cost threshold.
+- **Other venues:** Bybit and OKX price convergence did not yield a supported effect. Historical funding differences declined from 2023 to 2026 and were negative in the final two observed quarters, consistent with — but not proof of — competition eroding the opportunity.
+- **Other instruments:** inverse COIN-M contracts produced t = −0.72 before costs. Quarterly versus perpetual futures basis closely tracked funding, with modeled net annualized returns of −1.33% for BTC and −2.26% for ETH.
+- **Longer horizons:** evaluation beyond 80 hours found no stable plateau; each apparent peak was concentrated in one quarter.
+
+These findings apply to the tested configurations, costs and historical samples rather than all possible strategies.
+
+## 7. Final research diagnosis
+
+The project identified a useful way to interpret why 5,551 trials yielded only a borderline result. Under simplifying assumptions, an approximate signal-to-noise relationship for a holding period h over N calendar hours is:
+
+```text
+t ≈ (sqrt(N) / σ) × (μ − c/h)
+```
+
+Here μ is mean hourly drift, σ is a compatible hourly volatility scale, and c is round-trip cost. This is a heuristic under assumptions about return aggregation and dependence, not a general annualized t-statistic formula.
+
+- Calendar time N is limited.
+- The cost term c/h was already relatively small at a 48-hour horizon; shorter holding periods increased it.
+- The search had focused primarily on μ.
+- Lowering σ offered another possible way to improve the signal-to-noise ratio.
+
+The deployed strategy had a reported per-trade dispersion of 1,984 bps and mean of 44 bps. Holding other terms constant, halving volatility has the same algebraic effect as doubling net drift. It does not imply a costless or feasible improvement.
+
+A same-underlying pair of perpetual contracts quoted in USDT and USDC was examined. The historical analysis reported leg correlation of 0.9973 and residual dispersion of 35.6 bps versus 1,984 bps, roughly a 56-fold difference. Quote-currency pairs had not been included in the earlier trials.
+
+The measured funding differential was +0.098 bps per settlement, with t = 27.4 across 112,914 time-aligned observations and nine positive quarters out of eleven. Three artifact checks were reported as passed. An initial Sharpe estimate of 2.49 was identified as in-sample selection; after adjustment, the estimated return was about 2% annualized on notional with a six-month holding period.
+
+This was reinterpreted as compensation for tail risk rather than demonstrated market inefficiency. The historical stress scenario estimated a 4.2% loss on notional for a 4% USDC depeg — approximately two years of modeled annual returns. The evaluation sample beginning in January 2024 did not include that stress event and had a reported peg standard deviation of 5.7 bps. The stress estimate is conditional, not a forecast.
+
+### Why the deployed strategy was not scaled
+
+The original analysis attributed modeled profit to the difference between a stop-out rate of 17.4% and 19.4%. A one-percentage-point change was estimated to cost 21.4 bps per trade, compared with a modeled mean of 44 bps. The reported standard error of the stop-out rate was 2.87 percentage points.
+
+The estimated edge was therefore smaller than the uncertainty associated with a key parameter. The historical report estimated about 6,400 trades, or approximately 26 months at the observed rate, to resolve a two-point difference under its sample-size assumptions. That estimate depends on the desired statistical power, dependence between trades and stability of the underlying process.
+
+**Decision:** do not scale the tested strategy on the available evidence.
+
+## 8. Controlled decommissioning
+
+The project was closed as an engineering operation rather than by deleting the application directory. Reviewing the shutdown code revealed the authorization defect described in Section 5. The operating sequence was revised to close positions before disabling live authorization and stopping the services.
+
+The historical report records that both Windows services and all fourteen scheduled tasks were removed, live authorization was revoked, and Windows persistence mechanisms were inspected for residual launch entries. Working data was removed from the operational disk and external storage after the archive was retained.
+
+The retained private archive included source code, research scripts, documentation, live trade and order journals, the 5,551-trial registry and the text history of 813 commits. Exchange credentials were deliberately excluded.
+
+The current public repository is a portfolio release and should not be mistaken for an active trading service.
+
+## 9. Engineering contribution and conclusions
+
+The project author reports responsibility for the complete lifecycle: data collection and research, implementation, deployment, operation and decommissioning.
+
+| Capability | Evidence described in this report |
+| --- | --- |
+| Software engineering | C# domain logic, Windows services, exchange adapters and separate Python research implementation |
+| Data engineering | Multi-source collectors, historical caches, schema and timestamp defect investigation |
+| Quantitative research | Trial registry, multiple-testing controls, empirical nulls, temporal concentration checks and preregistered criteria |
+| Reliability engineering | Deployment watchdog, external reconciliation, hash-linked journal and incident analysis |
+| Engineering judgment | Rejection of unsupported findings, investigation of contradictory metrics and controlled shutdown |
+
+The main achievement was not a profitable strategy claim. It was the construction and use of a system that could identify weaknesses in its own evidence. The project author recorded approximately ten material measurement or operational defects, including defects found on the same day as apparently promising results.
+
+The original report also estimated an indicative business ceiling of around USD 50,000 annually at the then-available capital. This was conditional on an edge that the evidence did not support, so it is not realized income, a valuation, or a reliable forecast. The decision to stop was based on the observed limitations of the tested search space.
+
+## Appendix A — Historical archive and public evidence
+
+The following paths were cited in the original report. Some refer to the historical private archive, not files that can be downloaded from the current public repository.
+
+| Historical path | Evidence |
+| --- | --- |
+| `product/source/` | C# execution engine |
+| `product/research/` | Python research environment |
+| `product/docs/architecture/` | Architecture documentation |
+| `product/docs/architecture/measured-surface.md` | Historical measurement register |
+| `runtime/live/mainnet/closed_trades.jsonl` | Private historical trade journal |
+| `runtime/live/mainnet/el_fill_events.jsonl` | Private historical execution events |
+| `storage/research/trials_ledger.jsonl` | Historical trial registry |
+| `storage/research/` | Reconciliation and cost-calibration evidence |
+| `GIT_HISTORY.txt` | Historical commit-message record |
+| `product/docs/runbooks/` | Deployment and operational documentation |
+
+For public evidence, use the [documentation index](../README.md), the [source verification guide](../verification/source-checks.md), the [Windows validation reports](../verification/windows/README.md), the [repository source](../../source/) and the [current GitHub Actions results](https://github.com/owesnoone/mse-apex/actions). These verify the public release within their documented scope; they do not independently establish the historical trading results.
+
+## Publication note
+
+Original Russian short and extended reports are retained in the private project archive. This English edition preserves the nine-section short report and its quantitative findings, with editorial qualifications for statistical claims and historical-versus-current scope. The separate extended report requires its own full translation, figure review and evidence audit before public release.
