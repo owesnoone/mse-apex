@@ -1,0 +1,1 @@
+﻿{"Classification":"ROUTING_STRONGER","ActiveProfile":"testnet","ExecutionMode":"paper-or-testnet","EnvironmentBinding":"testnet-bound","RouteActivationProof":"activation-proof-present","RoutePersistenceProof":"persistence-across-rebuild-proven","NoAmbiguityVerdict":"no-ambiguity","Constraints":["mainnet-route-not-active"]}

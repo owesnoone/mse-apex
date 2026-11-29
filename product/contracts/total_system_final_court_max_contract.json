@@ -1,0 +1,15 @@
+{
+  "Classification": "INTERNAL_MACHINE_STRONG_BUT_EXTERNALS_NOT_READY",
+  "InternalTruth": "none",
+  "ExternalTruth": "none",
+  "DeploymentTruth": "none",
+  "MoneyTruth": "none",
+  "UserFacingTruth": "none",
+  "PortfolioTruth": "none",
+  "ResidualGapTruth": "none",
+  "LawfulState": "none",
+  "NextAction": "none",
+  "MachineVerdict": "none",
+  "Verdict": "INTERNAL_MACHINE_STRONG_BUT_EXTERNALS_NOT_READY",
+  "Constraints": []
+}

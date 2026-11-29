@@ -1,0 +1,292 @@
+[
+ {
+  "file": "FastLoopOrchestrator.SchedulerRuntime.cs",
+  "members": 65,
+  "lines": 5228,
+  "liftable": 15,
+  "liftable_lines": 1259,
+  "entry_points": 37,
+  "instance_members": 13,
+  "outbound": 24
+ },
+ {
+  "file": "FastLoopOrchestrator.FeasibilityRiskRuntime.cs",
+  "members": 121,
+  "lines": 4106,
+  "liftable": 18,
+  "liftable_lines": 306,
+  "entry_points": 59,
+  "instance_members": 18,
+  "outbound": 8
+ },
+ {
+  "file": "FastLoopOrchestrator.OperatorForceClose.cs",
+  "members": 2,
+  "lines": 117,
+  "liftable": 2,
+  "liftable_lines": 117,
+  "entry_points": 0,
+  "instance_members": 2,
+  "outbound": 11
+ },
+ {
+  "file": "FastLoopOrchestrator.TruthProjectorRuntime.cs",
+  "members": 15,
+  "lines": 893,
+  "liftable": 6,
+  "liftable_lines": 96,
+  "entry_points": 6,
+  "instance_members": 0,
+  "outbound": 8
+ },
+ {
+  "file": "FastLoopOrchestrator.CoreRuntime.cs",
+  "members": 14,
+  "lines": 310,
+  "liftable": 3,
+  "liftable_lines": 53,
+  "entry_points": 10,
+  "instance_members": 0,
+  "outbound": 12
+ },
+ {
+  "file": "FastLoopOrchestrator.StrongEdgeSummary.cs",
+  "members": 4,
+  "lines": 291,
+  "liftable": 3,
+  "liftable_lines": 36,
+  "entry_points": 1,
+  "instance_members": 0,
+  "outbound": 1
+ },
+ {
+  "file": "FastLoopOrchestrator.AccountReconciliation.cs",
+  "members": 116,
+  "lines": 4512,
+  "liftable": 1,
+  "liftable_lines": 23,
+  "entry_points": 70,
+  "instance_members": 1,
+  "outbound": 2
+ },
+ {
+  "file": "FastLoopOrchestrator.C131Wrappers.cs",
+  "members": 2,
+  "lines": 15,
+  "liftable": 2,
+  "liftable_lines": 15,
+  "entry_points": 0,
+  "instance_members": 0,
+  "outbound": 3
+ },
+ {
+  "file": "FastLoopOrchestrator.FinalSurfaceProjection.cs",
+  "members": 6,
+  "lines": 131,
+  "liftable": 1,
+  "liftable_lines": 13,
+  "entry_points": 3,
+  "instance_members": 0,
+  "outbound": 3
+ },
+ {
+  "file": "FastLoopOrchestrator.CanonicalExecutionTruth.cs",
+  "members": 47,
+  "lines": 1514,
+  "liftable": 1,
+  "liftable_lines": 5,
+  "entry_points": 37,
+  "instance_members": 0,
+  "outbound": 1
+ },
+ {
+  "file": "FastLoopOrchestrator.AdvanceSessionStateMachineModule.cs",
+  "members": 10,
+  "lines": 1070,
+  "liftable": 0,
+  "liftable_lines": 0,
+  "entry_points": 1,
+  "instance_members": 0,
+  "outbound": 0
+ },
+ {
+  "file": "FastLoopOrchestrator.ApplyCanonicalExecutionCandidateTruthModule.cs",
+  "members": 16,
+  "lines": 831,
+  "liftable": 0,
+  "liftable_lines": 0,
+  "entry_points": 1,
+  "instance_members": 0,
+  "outbound": 0
+ },
+ {
+  "file": "FastLoopOrchestrator.BoardLineRuntime.cs",
+  "members": 33,
+  "lines": 1735,
+  "liftable": 0,
+  "liftable_lines": 0,
+  "entry_points": 19,
+  "instance_members": 0,
+  "outbound": 0
+ },
+ {
+  "file": "FastLoopOrchestrator.BuildRuntimeCanonicalCostModelModule.cs",
+  "members": 14,
+  "lines": 856,
+  "liftable": 0,
+  "liftable_lines": 0,
+  "entry_points": 1,
+  "instance_members": 0,
+  "outbound": 0
+ },
+ {
+  "file": "FastLoopOrchestrator.CappedProofRuntime.cs",
+  "members": 22,
+  "lines": 708,
+  "liftable": 0,
+  "liftable_lines": 0,
+  "entry_points": 15,
+  "instance_members": 0,
+  "outbound": 0
+ },
+ {
+  "file": "FastLoopOrchestrator.CostAndDryGateModel.cs",
+  "members": 40,
+  "lines": 1391,
+  "liftable": 0,
+  "liftable_lines": 0,
+  "entry_points": 26,
+  "instance_members": 0,
+  "outbound": 0
+ },
+ {
+  "file": "FastLoopOrchestrator.CostUnitModel.cs",
+  "members": 1,
+  "lines": 11,
+  "liftable": 0,
+  "liftable_lines": 0,
+  "entry_points": 1,
+  "instance_members": 0,
+  "outbound": 0
+ },
+ {
+  "file": "FastLoopOrchestrator.DecisionCardTruthLines.cs",
+  "members": 10,
+  "lines": 470,
+  "liftable": 0,
+  "liftable_lines": 0,
+  "entry_points": 10,
+  "instance_members": 0,
+  "outbound": 0
+ },
+ {
+  "file": "FastLoopOrchestrator.MultiEdgePoolRuntime.cs",
+  "members": 6,
+  "lines": 120,
+  "liftable": 0,
+  "liftable_lines": 0,
+  "entry_points": 6,
+  "instance_members": 0,
+  "outbound": 0
+ },
+ {
+  "file": "FastLoopOrchestrator.NoLegalSlotRuntime.cs",
+  "members": 1,
+  "lines": 7,
+  "liftable": 0,
+  "liftable_lines": 0,
+  "entry_points": 1,
+  "instance_members": 0,
+  "outbound": 0
+ },
+ {
+  "file": "FastLoopOrchestrator.OosFinalizerRuntime.cs",
+  "members": 64,
+  "lines": 3267,
+  "liftable": 0,
+  "liftable_lines": 0,
+  "entry_points": 44,
+  "instance_members": 0,
+  "outbound": 0
+ },
+ {
+  "file": "FastLoopOrchestrator.Primitives.cs",
+  "members": 110,
+  "lines": 1451,
+  "liftable": 0,
+  "liftable_lines": 0,
+  "entry_points": 110,
+  "instance_members": 0,
+  "outbound": 0
+ },
+ {
+  "file": "FastLoopOrchestrator.ProofExit.cs",
+  "members": 5,
+  "lines": 30,
+  "liftable": 0,
+  "liftable_lines": 0,
+  "entry_points": 5,
+  "instance_members": 0,
+  "outbound": 0
+ },
+ {
+  "file": "FastLoopOrchestrator.SaveSessionStateModule.cs",
+  "members": 30,
+  "lines": 1379,
+  "liftable": 0,
+  "liftable_lines": 0,
+  "entry_points": 1,
+  "instance_members": 0,
+  "outbound": 0
+ },
+ {
+  "file": "FastLoopOrchestrator.SessionStateMachine.cs",
+  "members": 13,
+  "lines": 860,
+  "liftable": 0,
+  "liftable_lines": 0,
+  "entry_points": 9,
+  "instance_members": 0,
+  "outbound": 0
+ },
+ {
+  "file": "FastLoopOrchestrator.SharedEntryEvaluation.cs",
+  "members": 4,
+  "lines": 206,
+  "liftable": 0,
+  "liftable_lines": 0,
+  "entry_points": 1,
+  "instance_members": 0,
+  "outbound": 0
+ },
+ {
+  "file": "FastLoopOrchestrator.SharedHelpers.cs",
+  "members": 34,
+  "lines": 328,
+  "liftable": 0,
+  "liftable_lines": 0,
+  "entry_points": 26,
+  "instance_members": 0,
+  "outbound": 0
+ },
+ {
+  "file": "FastLoopOrchestrator.TelegramCloseRecovery.cs",
+  "members": 11,
+  "lines": 493,
+  "liftable": 0,
+  "liftable_lines": 0,
+  "entry_points": 5,
+  "instance_members": 0,
+  "outbound": 0
+ },
+ {
+  "file": "FastLoopOrchestrator.cs",
+  "members": 12,
+  "lines": 805,
+  "liftable": 0,
+  "liftable_lines": 0,
+  "entry_points": 10,
+  "instance_members": 0,
+  "outbound": 0
+ }
+]

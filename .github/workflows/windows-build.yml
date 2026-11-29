@@ -1,0 +1,39 @@
+name: APEX Windows .NET Framework 4.8 compile
+
+on:
+  pull_request:
+    paths:
+      - 'product/source/**'
+      - 'product/tests/**'
+      - 'product/workspace/**'
+      - '.github/workflows/windows-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile-only:
+    name: Compile APEX.sln without executing APEX
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - name: Checkout without persistent credentials
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Find Visual Studio MSBuild
+        uses: microsoft/setup-msbuild@v3
+        with:
+          msbuild-architecture: x64
+      - name: Confirm .NET Framework 4.8 targeting pack
+        shell: pwsh
+        run: |
+          $refs = Join-Path ${env:ProgramFiles(x86)} 'Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8'
+          if (-not (Test-Path -LiteralPath $refs)) { throw "Missing .NET Framework 4.8 reference assemblies: $refs" }
+          Write-Output "Found .NET Framework 4.8 targeting pack"
+          msbuild -version -nologo
+      - name: Compile main solution in Release mode (NO TESTS)
+        shell: pwsh
+        run: |
+          msbuild 'product\workspace\APEX.sln' -target:Rebuild -property:Configuration=Release '-property:Platform=Any CPU' -property:RunPostBuildEvent=Never -verbosity:minimal -nologo

@@ -1,0 +1,28 @@
+{
+  "name": "master_endgame_contract",
+  "description": "Master endgame final truth — wraps all 10 master endgame phases into one final verdict, lawful state, and next action.",
+  "classifications": [
+    "FINAL_MASTER_REBUILD_FULLY_MAXED",
+    "FINAL_MASTER_REBUILD_MAXED_WITH_CONSTRAINTS",
+    "FINAL_MASTER_REBUILD_STRONGER",
+    "FINAL_MASTER_REBUILD_BLOCKED_BY_ONE_EXACT_OWNER"
+  ],
+  "allowedLawfulStates": [
+    "TOTAL_SYSTEM_FULLY_MAXED",
+    "TOTAL_SYSTEM_MAXED_WITH_CONSTRAINTS",
+    "INTERNAL_MACHINE_STRONG_BUT_EXTERNALS_NOT_READY",
+    "BLOCKED_ON_ONE_EXACT_OWNER"
+  ],
+  "allowedNextActions": [
+    "EXECUTE_ONE_EXACT_TESTNET_WAVE",
+    "EXECUTE_ONE_EXACT_MAINNET_SECRET_WAVE",
+    "EXECUTE_ONE_EXACT_TOTAL_AUDIT_CLOSURE_WAVE",
+    "HOLD_FOR_ONE_EXACT_OWNER"
+  ],
+  "allowedVerdicts": [
+    "TOTAL_SYSTEM_FULLY_MAXED",
+    "INTERNAL_MACHINE_STRONG_BUT_EXTERNALS_NOT_READY",
+    "TOTAL_SYSTEM_MAXED_WITH_CONSTRAINTS",
+    "BLOCKED_ON_ONE_EXACT_OWNER"
+  ]
+}

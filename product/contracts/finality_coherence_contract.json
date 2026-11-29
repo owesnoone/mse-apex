@@ -1,0 +1,17 @@
+{
+  "description": "Finality Coherence Contract — asserts that the machine verdict, next action, lawful state, capital class, and validation status are all mutually coherent. A machine at LIVE_MONEY_PRINTER_FINAL must have its surfaces aligned: no surface can claim a weaker or contradictory state while the machine declares finality.",
+  "coherence_law": "finality is not real unless machine verdict, next action, lawful state, capital class, and validation surfaces all agree",
+  "coherence_probes": [
+    "final capital class is sealed on source truth",
+    "machine verdict is inside the live money-printer final contract",
+    "next action is stable hold (no execute wave required)",
+    "validation suite is green",
+    "rebuilt machine trust verdict is aligned with finality"
+  ],
+  "allowed_classifications": [
+    "FINALITY_COHERENCE_FULLY_MAXED",
+    "FINALITY_COHERENCE_MAXED_WITH_CONSTRAINTS",
+    "FINALITY_COHERENCE_STRONGER",
+    "FINALITY_COHERENCE_BLOCKED_BY_ONE_EXACT_OWNER"
+  ]
+}

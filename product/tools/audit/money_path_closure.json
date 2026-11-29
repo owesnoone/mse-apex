@@ -1,0 +1,31 @@
+{
+ "closure": [
+  "BuildRowEntryParityVerdict",
+  "ExtractBundleDecimal",
+  "ExtractBundleValue",
+  "FindBundleValueStart",
+  "SafeText"
+ ],
+ "by_file": {
+  "FastLoopOrchestrator.Primitives.cs": [
+   "BuildRowEntryParityVerdict",
+   "ExtractBundleValue",
+   "SafeText"
+  ],
+  "FastLoopOrchestrator.SharedHelpers.cs": [
+   "ExtractBundleDecimal",
+   "FindBundleValueStart"
+  ]
+ },
+ "instance": [],
+ "cycle": [],
+ "lines": 49,
+ "target_members": [
+  "BuildDominantCostComponent",
+  "BuildEntryParityExactBlocker",
+  "BuildExpectedEntryWaitSec",
+  "BuildMakerAdmissionBlocker",
+  "BuildMakerAdmissionVerdict",
+  "ResolveBestPositiveDecimal"
+ ]
+}

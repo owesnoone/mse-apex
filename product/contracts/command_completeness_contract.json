@@ -1,0 +1,14 @@
+{
+  "classification_states": [
+    "COMMAND_COMPLETENESS_FULLY_MAXED",
+    "COMMAND_COMPLETENESS_MAXED_WITH_CONSTRAINTS",
+    "COMMAND_COMPLETENESS_STRONGER",
+    "COMMAND_COMPLETENESS_BLOCKED_BY_ONE_EXACT_OWNER"
+  ],
+  "required_fields": [
+    "Entries",
+    "MissingCommands",
+    "WeakCommands",
+    "Constraints"
+  ]
+}

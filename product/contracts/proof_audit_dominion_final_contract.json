@@ -1,0 +1,19 @@
+{
+  "name": "proof_audit_dominion_final_contract",
+  "description": "Proof/audit/operator dominion finality — exact truth about proof inventory, freshness, authorship, command completeness, runtime mapping, manual seams, and user-facing coherence.",
+  "classifications": [
+    "DOMINION_FULLY_MAXED",
+    "DOMINION_MAXED_WITH_CONSTRAINTS",
+    "DOMINION_STRONGER",
+    "DOMINION_BLOCKED_BY_ONE_EXACT_OWNER"
+  ],
+  "surfaces": [
+    "proof-inventory",
+    "proof-freshness",
+    "proof-authorship",
+    "command-inventory",
+    "command-mapping",
+    "manual-seams",
+    "user-facing-coherence"
+  ]
+}

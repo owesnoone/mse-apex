@@ -1,0 +1,18 @@
+{
+  "name": "forever_law_final_contract",
+  "description": "Forever-law finality — guarantees that stale surfaces, secret blindness, fake live claims, stale next-action drift, stale deployment drift, and stale summaries are permanently rejected.",
+  "classifications": [
+    "FOREVER_LAW_FULLY_MAXED",
+    "FOREVER_LAW_MAXED_WITH_CONSTRAINTS",
+    "FOREVER_LAW_STRONGER",
+    "FOREVER_LAW_BLOCKED_BY_ONE_EXACT_OWNER"
+  ],
+  "surfaces": [
+    "stale-surface-rejection",
+    "secret-blindness-rejection",
+    "fake-live-rejection",
+    "stale-next-action-rejection",
+    "stale-deployment-drift-rejection",
+    "stale-summary-rejection"
+  ]
+}

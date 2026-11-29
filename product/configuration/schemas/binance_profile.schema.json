@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiKey", "apiSecret", "baseUrl", "recvWindow", "dryRun"],
+  "properties": {
+    "apiKey": { "type": "string", "minLength": 1 },
+    "apiSecret": { "type": "string", "minLength": 1 },
+    "baseUrl": { "type": "string", "minLength": 1 },
+    "recvWindow": { "type": "integer", "minimum": 1 },
+    "dryRun": { "type": "boolean" }
+  }
+}

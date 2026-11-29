@@ -1,0 +1,18 @@
+{
+  "required_outputs": [
+    "summary",
+    "old_service_writer_law",
+    "old_blocked_snapshot_law",
+    "capital_path_preservation_law",
+    "machine_truth_precedence_law",
+    "existing_paths",
+    "killed_paths",
+    "preventive_laws"
+  ],
+  "allowed_classifications": [
+    "STALE_OVERWRITE_DEATH_FULLY_MAXED",
+    "STALE_OVERWRITE_DEATH_MAXED_WITH_CONSTRAINTS",
+    "STALE_OVERWRITE_DEATH_STRONGER",
+    "STALE_OVERWRITE_DEATH_BLOCKED_BY_ONE_EXACT_OWNER"
+  ]
+}

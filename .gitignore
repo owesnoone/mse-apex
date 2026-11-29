@@ -1,0 +1,102 @@
+# Local secrets and live runtime state
+/secrets/**
+/secrets/**/*.json
+!/secrets/*/
+!/secrets/binance/mainnet.json.example
+!/secrets/binance/testnet.json.example
+!/secrets/routing/profiles.json.example
+!/secrets/telegram/bot.json.example
+!/secrets/local/overrides.json.example
+!/secrets/telemetry/telemetry_config.json.example
+!/secrets/telemetry/firebase-adminsdk.json.example
+!/secrets/backup_key.txt.example
+!/secrets/infra/.gitkeep
+!/secrets/market/.gitkeep
+!/secrets/README.md
+runtime/
+
+# Build and publish outputs
+product/**/bin/
+product/**/obj/
+product/publish/
+product/tmp/
+product/tests/**/bin/
+product/tests/**/obj/
+
+# developer tooling session memory and local tooling
+.external tooling/
+
+# Build and deploy logs (generated, not source)
+archives/build/
+
+# Validation output files (generated, not source)
+archives/validation/
+val_output.txt
+val_result.txt
+
+# Local/editor/generated residue
+.fake
+.vs/
+*.user
+*.suo
+*.tmp
+*.log
+
+# Temp diagnostic scripts
+_check_*.ps1
+_vs_output*.txt
+
+# Temp download/upload folders from agent sync
+.tmp.driveupload/
+.tmp.drivedownload/
+
+# Agent metadata and request logs
+ORIGINAL_REQUEST.md
+
+
+# Runtime paper-trading artifacts (generated, not source)
+storage/paper_edgelib/
+
+# Live data snapshot copied next to the Telegram Mini App's static files for local hosting --
+# refreshed every sync by auto_sync_miniapp.py, not source.
+product/source/applications/TelegramMiniApp/telegram_snapshot.json
+
+# Generated per-trade backtest audit dumps (edgelib-backtest-trades), read-only diagnostic
+# output, timestamped per run -- not source, not meant to accumulate in git history.
+storage/edgelib_backtest_trades/
+# Every __pycache__, not the three directories that happened to grow one. Listed per-path since
+# 2026-08-19, which left product/tools/audit/ tracking two .pyc files that then showed up dirty in
+# every status -- the same shape as the audit floors above: a rule written for the instances that
+# existed rather than for the class.
+__pycache__/
+
+# Debug trace log appended by every operator.exe invocation (Program.cs Log()), nothing reads
+# it back -- write-only, unbounded growth. Writer removed 2026-07-25; ignored so a stray copy
+# never gets swept into a data-cache-refresh commit again.
+storage/trace.txt
+
+# Research bench: regenerated outputs. The trials ledger and the frozen acceptance criteria are
+# deliberately NOT ignored -- the ledger's count sets the significance bar and the criteria are a
+# pre-registration whose whole value is being timestamped and immutable.
+storage/research/live_vs_bench_report.json
+storage/research/live_vs_bench_daily.log
+storage/research/edge_evaluation.json
+
+# Timestamped exit-strategy sweep dumps -- generated diagnostic output from the DEPRECATED
+# SimulateEdgeLib engine (8h stop sampling), kept only as run artifacts. Same treatment as
+# storage/edgelib_backtest_trades/ above: not source, must not accumulate in history.
+storage/exit_strategy_bench/
+
+# Staging output for the zero-downtime build path (run_tests.ps1). Build artifacts, never source.
+build/
+
+# Daily validator output -- regenerated, not source.
+storage/research/data_cache_validation.json
+storage/research/data_cache_validation.log
+
+# Runtime alert artifact written by product/research/live_vs_bench.py. Presence = something
+# needs a human; it is state, not source.
+ALERT_live_vs_bench.txt
+
+# Generated Telegram Mini App state can contain account metrics.
+/product/source/applications/TelegramMiniApp/telegram_snapshot.json

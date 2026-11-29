@@ -1,0 +1,11 @@
+{
+  "Classification": "EXTERNAL_MONETIZATION_STRONGER",
+  "ExactOwner": "none",
+  "MonetizationMode": "structural-only",
+  "ExternalVsStructural": "structural",
+  "PacingState": "not-active",
+  "DamageState": "none",
+  "MonetizationVerdict": "EXTERNAL_MONETIZATION_STRONGER",
+  "ExactBlocker": "No external route active — monetization remains structural",
+  "Constraints": []
+}

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>MSE APEX Cockpit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header Section: Mainnet Real-Money Mode Badge -->
+        <header class="app-header">
+            <div class="header-brand">
+                <span class="brand-title">MSE APEX</span>
+                <span class="brand-sub">Mainnet Trading Cockpit</span>
+            </div>
+            <div class="status-indicator">
+                <span id="status-pulse" class="pulse green"></span>
+                <span id="status-text" class="status-label">ARMED</span>
+                <span id="system-mode" class="status-label">MAINNET</span>
+            </div>
+        </header>
+
+        <!-- Timeframe Selector: 24h, 7d, 30d, All Time -->
+        <div class="timeframe-selector">
+            <button class="tf-btn active" data-tf="24h">24 часа</button>
+            <button class="tf-btn" data-tf="7d">7 дней</button>
+            <button class="tf-btn" data-tf="30d">30 дней</button>
+            <button class="tf-btn" data-tf="all">Всё время</button>
+        </div>
+
+        <!-- Real Account Balance & Equity Hero Card -->
+        <section class="hero-card">
+            <div class="hero-top">
+                <span class="hero-label">КАПИТАЛ АККАУНТА (EQUITY)</span>
+                <span class="hero-badge" id="mode-badge">MAINNET REAL MONEY</span>
+            </div>
+            <div class="hero-value" id="margin-balance">Загрузка...</div>
+
+            <div class="hero-stats-row">
+                <div class="stat-box">
+                    <span class="stat-label">Профит за период</span>
+                    <span class="stat-val positive" id="period-pnl">-</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Плавающий PnL</span>
+                    <span class="stat-val positive" id="unrealized-pnl">-</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Account Breakdown Tiles -->
+        <section class="summary-grid">
+            <div class="summary-tile">
+                <div class="tile-label">Кошелек</div>
+                <div class="tile-val" id="wallet-balance">-</div>
+            </div>
+            <div class="summary-tile">
+                <div class="tile-label">Свободно</div>
+                <div class="tile-val" id="available-balance">-</div>
+            </div>
+            <div class="summary-tile">
+                <div class="tile-label">В марже</div>
+                <div class="tile-val" id="locked-margin">-</div>
+            </div>
+            <div class="summary-tile">
+                <div class="tile-label">Сделок</div>
+                <div class="tile-val" id="open-count">-</div>
+            </div>
+        </section>
+
+        <!-- Live Positions List -->
+        <section class="positions-container">
+            <div class="section-header">
+                <h3 class="section-title">Активные позиции Binance Futures</h3>
+                <span class="pos-count-tag" id="pos-badge">-</span>
+            </div>
+            <div class="positions-list" id="positions-list">
+                <div class="empty-note">Загрузка позиций...</div>
+            </div>
+        </section>
+
+        <!-- Cash-and-Carry Satellite: latest quarterly-futures basis signal (calendar-based, separate
+             from the interval-based funding-harvest edge above) -->
+        <section class="satellite-card">
+            <div class="section-header">
+                <h3 class="section-title">Cash-and-Carry Satellite</h3>
+            </div>
+            <div class="satellite-list" id="satellite-list">
+                <div class="empty-note">Нет данных сигнала...</div>
+            </div>
+        </section>
+
+        <!-- Backtest Reference: historical aggregate stats, clearly labeled as backtest, never
+             conflated with the live paper track above -->
+        <section class="backtest-card">
+            <div class="section-header">
+                <h3 class="section-title">Backtest Reference</h3>
+            </div>
+            <div class="risk-grid" id="backtest-stats">
+                <div class="empty-note">Нет данных бэктеста...</div>
+            </div>
+            <div class="backtest-disclaimer" id="backtest-disclaimer"></div>
+        </section>
+
+        <!-- System Status & Risk Controls -->
+        <section class="risk-card">
+            <h3 class="section-title">Параметры рисков и роутинга</h3>
+            <div class="risk-grid">
+                <div class="risk-item">
+                    <span class="risk-label">Макс. ордер</span>
+                    <span class="risk-val">$25.00</span>
+                </div>
+                <div class="risk-item">
+                    <span class="risk-label">Стоп-лосс</span>
+                    <span class="risk-val">150 bps (1.5%)</span>
+                </div>
+                <div class="risk-item">
+                    <span class="risk-label">Удержание</span>
+                    <span class="risk-val">48 часов (6h×6)</span>
+                </div>
+                <div class="risk-item">
+                    <span class="risk-label">Лимит ADV</span>
+                    <span class="risk-val">2.0% ADV</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer System Action -->
+        <footer class="action-footer">
+            <div class="action-label">Состояние роутера</div>
+            <div class="action-value" id="next-action">MONITOR_MANAGED_ORDERS (70% Gross Limit Active)</div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

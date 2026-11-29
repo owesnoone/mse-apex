@@ -1,0 +1,123 @@
+[
+ {
+  "root": "RunCycle",
+  "members": 50,
+  "lines": 3860,
+  "callers_of_root": 1,
+  "spread": 11,
+  "instance_members": 19,
+  "files": [
+   "AccountReconciliation",
+   "AdvanceSessionStateMachineModule",
+   "CanonicalExecutionTruth",
+   "CappedProofRuntime",
+   "FeasibilityRiskRuntime",
+   "OosFinalizerRuntime",
+   "SchedulerRuntime",
+   "SessionStateMachine",
+   "StrongEdgeSummary",
+   "TelegramCloseRecovery",
+   "cs"
+  ]
+ },
+ {
+  "root": "AdvanceSessionStateMachine",
+  "members": 10,
+  "lines": 1070,
+  "callers_of_root": 1,
+  "spread": 1,
+  "instance_members": 6,
+  "files": [
+   "AdvanceSessionStateMachineModule"
+  ]
+ },
+ {
+  "root": "HandlePositionActive",
+  "members": 7,
+  "lines": 926,
+  "callers_of_root": 1,
+  "spread": 1,
+  "instance_members": 3,
+  "files": [
+   "AdvanceSessionStateMachineModule"
+  ]
+ },
+ {
+  "root": "RunSecondaryEdgeCycle",
+  "members": 8,
+  "lines": 892,
+  "callers_of_root": 1,
+  "spread": 1,
+  "instance_members": 6,
+  "files": [
+   "SchedulerRuntime"
+  ]
+ },
+ {
+  "root": "AdvanceSecondaryStateMachine",
+  "members": 4,
+  "lines": 504,
+  "callers_of_root": 1,
+  "spread": 1,
+  "instance_members": 4,
+  "files": [
+   "SchedulerRuntime"
+  ]
+ },
+ {
+  "root": "RestoreKnownApexPendingEntryOrderTruthFromSummary",
+  "members": 3,
+  "lines": 307,
+  "callers_of_root": 3,
+  "spread": 2,
+  "instance_members": 0,
+  "files": [
+   "AccountReconciliation",
+   "FinalSurfaceProjection"
+  ]
+ },
+ {
+  "root": "PersistSessionSidecars",
+  "members": 8,
+  "lines": 286,
+  "callers_of_root": 1,
+  "spread": 1,
+  "instance_members": 2,
+  "files": [
+   "SaveSessionStateModule"
+  ]
+ },
+ {
+  "root": "HandleEntryPending",
+  "members": 3,
+  "lines": 284,
+  "callers_of_root": 2,
+  "spread": 1,
+  "instance_members": 1,
+  "files": [
+   "SessionStateMachine"
+  ]
+ },
+ {
+  "root": "ClearStaleFlatAccountActiveProofTruth",
+  "members": 4,
+  "lines": 274,
+  "callers_of_root": 2,
+  "spread": 1,
+  "instance_members": 0,
+  "files": [
+   "AccountReconciliation"
+  ]
+ },
+ {
+  "root": "StripSessionSidecars",
+  "members": 4,
+  "lines": 272,
+  "callers_of_root": 2,
+  "spread": 1,
+  "instance_members": 0,
+  "files": [
+   "SchedulerRuntime"
+  ]
+ }
+]

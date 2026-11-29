@@ -1,0 +1,5 @@
+{
+  "AllowedRoots": ["C:/APEX", "C:/APEX/product", "C:/APEX/runtime", "C:/APEX/secrets", "C:/APEX/archives"],
+  "ForbiddenRootNames": ["bin", "runtime", "operator", "publish"],
+  "SuspiciousTokens": ["apex", "operator", "runtime", "proof", "report", "log"]
+}

@@ -1,0 +1,10 @@
+﻿{
+  "Classification": "BINANCE_TESTNET_STRONGER",
+  "CredentialStatus": "credentials-absent",
+  "RoutingStatus": "testnet-route-absent",
+  "RequestAttempted": "no-request-attempted",
+  "ResponseCapture": "no-response-captured",
+  "ExecutionVerdict": "BINANCE_TESTNET_STRONGER",
+  "ExactBlocker": "Binance testnet credentials absent — no real exchange contact made",
+  "Constraints": []
+}

@@ -1,0 +1,73 @@
+{
+  "generatedUtc": "2026-01-01T00:00:00Z",
+  "mode": "demo",
+  "systemStatus": {
+    "mainnetState": "DISARMED",
+    "lawfulState": "OFFLINE",
+    "blocker": "SYNTHETIC DATA",
+    "note": "Demonstration fixture"
+  },
+  "accountBalance": {
+    "marginBalanceUsdt": 1004.25,
+    "walletBalanceUsdt": 1000,
+    "unrealizedPnlUsdt": 4.25,
+    "availableBalanceUsdt": 950,
+    "lockedMarginUsdt": 50,
+    "bnbBalance": 0,
+    "pnl24hUsdt": 4.25,
+    "pnl24hPct": 0.425,
+    "pnl7dUsdt": 9.75,
+    "pnl7dPct": 0.975,
+    "pnl30dUsdt": 17,
+    "pnl30dPct": 1.7,
+    "pnlAllUsdt": 20,
+    "pnlAllPct": 2
+  },
+  "fundingHarvest": {
+    "capital0": 1000,
+    "realized": 20,
+    "closedCount": 8,
+    "openCount": 2,
+    "open": [
+      {
+        "symbol": "DEMO-A",
+        "side": "LONG",
+        "entryPrice": 100,
+        "stopBps": 150,
+        "notionalUsd": 30,
+        "accruedCarryBps": 1.2
+      },
+      {
+        "symbol": "DEMO-B",
+        "side": "SHORT",
+        "entryPrice": 80,
+        "stopBps": 175,
+        "notionalUsd": 20,
+        "accruedCarryBps": 0.8
+      }
+    ],
+    "equityCurve": []
+  },
+  "cashAndCarry": {
+    "asOfUtc": "2026-01-01T00:00:00Z",
+    "contracts": [
+      {
+        "quarterlySymbol": "DEMO-QUARTERLY",
+        "premiumBps": 25,
+        "daysToExpiry": 45
+      }
+    ],
+    "wouldEnter": false
+  },
+  "backtestReference": {
+    "sourceFile": "Synthetic fixture",
+    "label": "Demo",
+    "overall": {
+      "trades": 8,
+      "meanNetBps": 2,
+      "winRatePct": 50
+    },
+    "byEdge": [],
+    "disclaimer": "Демонстрационные данные"
+  }
+}

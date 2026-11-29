@@ -1,0 +1,4 @@
+{
+  "Classification": "EXECUTION_BASELINE_CONFIRMED_WITH_CONSTRAINTS",
+  "Description": "Execution baseline contract — freezes current machine state before last-seam execution."
+}

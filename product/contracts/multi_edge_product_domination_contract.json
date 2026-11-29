@@ -1,0 +1,83 @@
+{
+  "contractId": "multi_edge_product_domination_contract",
+  "contractFamily": "DominationWall",
+  "description": "Multi-edge product domination master contract. Covers baseline freeze, multi-edge law, capital/portfolio empire, Telegram max, product/operator surfaces, proof chain, long-run 24h/7d readiness, integration, test wall, and domination freeze.",
+  "version": "1.0.0",
+  "phases": [
+    "PHASE_0_BASELINE_FREEZE",
+    "PHASE_1_MULTI_EDGE_LAW",
+    "PHASE_2_CAPITAL_PORTFOLIO_EMPIRE",
+    "PHASE_3_TELEGRAM_MAX",
+    "PHASE_4_PRODUCT_OPERATOR_SURFACES",
+    "PHASE_5_PROOF_CHAIN_ABSOLUTE",
+    "PHASE_6_LONG_RUN_24H_7D",
+    "PHASE_7_INTEGRATION",
+    "PHASE_8_DOMINATION_TEST_WALL",
+    "PHASE_9_DOMINATION_FREEZE"
+  ],
+  "allowedBaselineClassifications": [
+    "DOMINATION_BASELINE_CONFIRMED",
+    "DOMINATION_BASELINE_CONFIRMED_WITH_CONSTRAINTS",
+    "DOMINATION_BASELINE_EXPOSED_ONE_EXACT_BLOCKER"
+  ],
+  "allowedMultiEdgeClassifications": [
+    "MULTI_EDGE_PREPARED_ONLY",
+    "MULTI_EDGE_READY",
+    "MULTI_EDGE_ACTIVE",
+    "MULTI_EDGE_ACTIVE_WITH_CONSTRAINTS",
+    "MULTI_EDGE_DENIED_EXACT"
+  ],
+  "allowedCapitalClassifications": [
+    "CAPITAL_REALIZED_SINGLE_OWNER",
+    "CAPITAL_MULTI_EDGE_READY",
+    "CAPITAL_MULTI_EDGE_ACTIVE",
+    "CAPITAL_DENIED_EXACT"
+  ],
+  "allowedTelegramClassifications": [
+    "TELEGRAM_REAL_BUT_WEAK",
+    "TELEGRAM_REAL_AND_USEFUL",
+    "TELEGRAM_REAL_AND_STRONG",
+    "TELEGRAM_MAXED",
+    "TELEGRAM_TRADE_ALERT_ONLY",
+    "TELEGRAM_DENIED_EXACT"
+  ],
+  "allowedProductClassifications": [
+    "PRODUCT_COMPACT_STRONG",
+    "PRODUCT_COMPACT_MAXED",
+    "PRODUCT_DEEP_STRONG",
+    "PRODUCT_DEEP_MAXED",
+    "PRODUCT_PARITY_MAXED",
+    "PRODUCT_PARITY_CONSTRAINED"
+  ],
+  "allowedProofClassifications": [
+    "PROOF_STRONG",
+    "PROOF_MAXED",
+    "PROOF_DENIED_EXACT"
+  ],
+  "allowedLongRunClassifications": [
+    "24H_READY",
+    "24H_RUNNING",
+    "7D_PREP_READY",
+    "LONG_RUN_DENIED_EXACT"
+  ],
+  "allowedFreezeClassifications": [
+    "ABSOLUTE_DOMINATION_FROZEN",
+    "DOMINATION_FROZEN_24H_READY",
+    "DOMINATION_FROZEN_WITH_CONSTRAINTS"
+  ],
+  "allowedNextFrontiers": [
+    "CONTINUE_REAL_24H_TESTNET_TIMER_RUN",
+    "GO_CONTINUE_7D_PREP",
+    "EXECUTE_TRUE_MULTI_EDGE_ACTIVATION_WAVE",
+    "EXECUTE_TELEGRAM_MAX_WAVE",
+    "EXECUTE_DOMINATION_SCALING_WAVE",
+    "HOLD_AND_REVIEW",
+    "PAUSE_AND_FIX_EXACT_BLOCKER",
+    "STOP_AND_FIX_EXACT_BLOCKER"
+  ],
+  "requiredTelegramCommands": [],
+  "requiredTelegramFamilies": [
+    "TRADE_OPEN",
+    "TRADE_CLOSE"
+  ]
+}

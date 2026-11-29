@@ -1,0 +1,15 @@
+{
+  "classification_states": [
+    "FALSE_GREEN_REJECTION_FULLY_MAXED",
+    "FALSE_GREEN_REJECTION_MAXED_WITH_CONSTRAINTS",
+    "FALSE_GREEN_REJECTION_STRONGER",
+    "FALSE_GREEN_REJECTION_BLOCKED_BY_ONE_EXACT_OWNER"
+  ],
+  "required_fields": [
+    "StrongChecks",
+    "ShallowChecks",
+    "RuntimeTruthChecks",
+    "HiddenGapRisks",
+    "Constraints"
+  ]
+}

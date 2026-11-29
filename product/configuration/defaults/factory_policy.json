@@ -1,0 +1,7 @@
+{
+    "FamilyBudget":  20,
+    "NoveltyQuota":  500,
+    "MaxBranchesPerFamily":  50,
+    "MaxBranchesPerSymbol":  12,
+    "SuccessorBuffer":  10
+}

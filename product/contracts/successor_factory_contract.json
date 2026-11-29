@@ -1,0 +1,15 @@
+{
+  "required_outputs": [
+    "successor_generation_law",
+    "behind_owner_generation",
+    "post_owner_continuation_law",
+    "lineage_anti_reuse_rules",
+    "clone_denials",
+    "active_successors"
+  ],
+  "forbidden_states": [
+    "owner-halting queue",
+    "clone comfort",
+    "zombie successor retention"
+  ]
+}

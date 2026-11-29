@@ -1,0 +1,13 @@
+{
+  "description": "Steady-State Next Action Contract — asserts that the machine is in its stable final hold state (HOLD_FOR_ONE_EXACT_OWNER) with no execute wave required. A machine that continuously demands execute waves cannot be considered a steady-state 24/7 money-printer body.",
+  "steady_state_law": "a final machine must hold for one exact owner indefinitely without requiring execute waves unless capital law regresses",
+  "allowed_next_actions_for_fully_maxed": [
+    "HOLD_FOR_ONE_EXACT_OWNER"
+  ],
+  "allowed_classifications": [
+    "STEADY_STATE_NEXT_ACTION_FULLY_MAXED",
+    "STEADY_STATE_NEXT_ACTION_MAXED_WITH_CONSTRAINTS",
+    "STEADY_STATE_NEXT_ACTION_STRONGER",
+    "STEADY_STATE_NEXT_ACTION_BLOCKED_BY_ONE_EXACT_OWNER"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "Classification": "TELEGRAM_REALITY_STRONGER",
+  "BotFileStatus": "bot-file-absent",
+  "TokenStatus": "token-absent",
+  "SendEnabled": "false",
+  "DeliveryVerdict": "TELEGRAM_REALITY_STRONGER",
+  "ExactBlocker": "Telegram bot credentials absent — no real delivery contact made",
+  "Constraints": []
+}

@@ -1,0 +1,20 @@
+{
+  "classification_states": [
+    "MISSING_LAYER_COURT_FULLY_MAXED",
+    "MISSING_LAYER_COURT_MAXED_WITH_CONSTRAINTS",
+    "MISSING_LAYER_COURT_STRONGER",
+    "MISSING_LAYER_COURT_BLOCKED_BY_ONE_EXACT_OWNER"
+  ],
+  "required_fields": [
+    "HiddenOmissions",
+    "WeaklyRestoredLayers",
+    "IdealNotYetRestoredLayers",
+    "TerminalDecision",
+    "Constraints"
+  ],
+  "allowed_decisions": [
+    "keep",
+    "fix",
+    "escalate"
+  ]
+}

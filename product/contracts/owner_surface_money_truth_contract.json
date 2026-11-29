@@ -1,0 +1,19 @@
+{
+  "required_outputs": [
+    "exact_owner_identity",
+    "owner_bound_expectancy",
+    "owner_bound_confidence",
+    "owner_bound_fragility",
+    "owner_bound_capital_relevance",
+    "owner_bound_breadth",
+    "owner_replay_expectancy",
+    "owner_replay_realism",
+    "money_truth_status",
+    "exploit_hold_deny_verdict"
+  ],
+  "forbidden_states": [
+    "proxy money proof",
+    "decorative owner",
+    "mismatched metric scales"
+  ]
+}

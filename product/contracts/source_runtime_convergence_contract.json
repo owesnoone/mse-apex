@@ -1,0 +1,16 @@
+{
+  "classification_states": [
+    "SOURCE_RUNTIME_CONVERGENCE_FULLY_MAXED",
+    "SOURCE_RUNTIME_CONVERGENCE_MAXED_WITH_CONSTRAINTS",
+    "SOURCE_RUNTIME_CONVERGENCE_STRONGER",
+    "SOURCE_RUNTIME_CONVERGENCE_BLOCKED_BY_ONE_EXACT_OWNER"
+  ],
+  "required_fields": [
+    "Entries",
+    "ConvergedCount",
+    "MissingCount",
+    "MissingCapabilities",
+    "NonConvergedCapabilities",
+    "Constraints"
+  ]
+}

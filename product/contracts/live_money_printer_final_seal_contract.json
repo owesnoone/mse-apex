@@ -1,0 +1,19 @@
+{
+  "description": "Live Money-Printer Final Seal Contract — the master wrapper that combines all 7 finality-seal phase packs into one canonical seal verdict. ALL 7 phases must be FULLY_MAXED before this seal classifies as LIVE_MONEY_PRINTER_FINAL_SEAL_FULLY_MAXED. This is the strongest permanent machine verdict: source authority sealed, publish convergence sealed, live payload sealed, service-authored capital sealed, no regression confirmed, hard single-owner forever law permanent, and 24/7 operation confirmed.",
+  "seal_phases": [
+    "Phase 1: FINAL_CONSTRAINT_DEATH — all convergence constraint fronts have zero open items",
+    "Phase 2: VALIDATION_FRESHNESS — validation truth is current and green",
+    "Phase 3: FINALITY_COHERENCE — all finality surfaces are mutually coherent",
+    "Phase 4: STEADY_STATE_NEXT_ACTION — machine is in stable hold, no execute wave required",
+    "Phase 5: HARD_SINGLE_OWNER_FOREVER — hard single-owner law is permanently sealed",
+    "Phase 6: NO_REGRESSION_FINALITY — no convergence regression since finality was established",
+    "Phase 7: FOREVER_OPERATION_247 — live service loop is confirmed active and cycling"
+  ],
+  "seal_law": "the finality seal cannot be granted unless all 7 phases are FULLY_MAXED — a partial seal is not a seal",
+  "allowed_classifications": [
+    "LIVE_MONEY_PRINTER_FINAL_SEAL_FULLY_MAXED",
+    "LIVE_MONEY_PRINTER_FINAL_SEAL_MAXED_WITH_CONSTRAINTS",
+    "LIVE_MONEY_PRINTER_FINAL_SEAL_STRONGER",
+    "LIVE_MONEY_PRINTER_FINAL_SEAL_BLOCKED_BY_ONE_EXACT_OWNER"
+  ]
+}

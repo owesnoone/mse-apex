@@ -1,0 +1,13 @@
+{
+  "classification_states": [
+    "CONTRACT_COMPLETENESS_FULLY_MAXED",
+    "CONTRACT_COMPLETENESS_MAXED_WITH_CONSTRAINTS",
+    "CONTRACT_COMPLETENESS_STRONGER",
+    "CONTRACT_COMPLETENESS_BLOCKED_BY_ONE_EXACT_OWNER"
+  ],
+  "required_fields": [
+    "Entries",
+    "MissingPolicies",
+    "Constraints"
+  ]
+}

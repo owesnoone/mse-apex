@@ -1,0 +1,18 @@
+{
+  "required_outputs": [
+    "host_mode",
+    "active_host",
+    "source_capital_verdict",
+    "live_capital_verdict",
+    "machine_verdict",
+    "next_action",
+    "authoring_verdict",
+    "agreement_surfaces"
+  ],
+  "allowed_classifications": [
+    "SERVICE_AUTHORED_CAPITAL_FULLY_MAXED",
+    "SERVICE_AUTHORED_CAPITAL_MAXED_WITH_CONSTRAINTS",
+    "SERVICE_AUTHORED_CAPITAL_STRONGER",
+    "SERVICE_AUTHORED_CAPITAL_BLOCKED_BY_ONE_EXACT_OWNER"
+  ]
+}

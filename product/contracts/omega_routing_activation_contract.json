@@ -1,0 +1,10 @@
+{
+  "Classification": "ROUTING_STRONGER",
+  "ActiveProfile": "none",
+  "ExecutionMode": "unresolved",
+  "TestnetBinding": "no-binding-proof",
+  "ActivationProof": "routing-profile-file-absent",
+  "NoAmbiguityVerdict": "routing-ambiguous",
+  "ExactBlocker": "No routing profile present — testnet routing cannot be activated",
+  "Constraints": [ "secrets/market/routing.profiles.json absent" ]
+}

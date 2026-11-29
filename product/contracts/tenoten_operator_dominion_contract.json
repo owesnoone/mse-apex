@@ -1,0 +1,16 @@
+{
+  "Classification": "OPERATOR_DOMINION_STRONGER",
+  "RunbookVerdict": "runbook-exact-but-preconditions-not-met",
+  "CommandMap": [
+    "operator.exe rebuild-machine-truth",
+    "operator.exe rebuild-capital-truth",
+    "operator.exe rebuild-owner-truth"
+  ],
+  "RecoveryPath": "operator.exe rebuild-machine-truth — republish if needed",
+  "DenialPath": "Document exact blocker in omega_final_testnet_operation_court_contract.json",
+  "FolkloreState": "no-folklore-detected",
+  "HiddenDependencyState": "SCM-elevation-required-for-service-restart",
+  "OperatorClarityVerdict": "runbook-exists-but-external-credentials-needed",
+  "ExactBlocker": "Real credentials not present — runbook is exact but preconditions not met",
+  "Constraints": [ "External secrets required to make operator dominion fully maxed" ]
+}

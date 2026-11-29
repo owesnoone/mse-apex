@@ -1,0 +1,10 @@
+{
+  "Classification": "OPERATOR_RUNBOOK_STRONGER",
+  "ExactSteps": ["1. Insert real Binance testnet credentials", "2. Insert real Telegram bot token", "3. Bind routing to testnet", "4. Trigger first execution", "5. Verify Telegram telemetry", "6. Capture response artifacts"],
+  "Prechecks": ["secrets root is accessible", "routing profile exists", "Telegram bot file is present"],
+  "ExecutionTrigger": "rebuild-machine-truth followed by first-testnet-execution",
+  "VerificationSteps": "confirm Telegram delivery and Binance response captured",
+  "RollbackPath": "halt execution, deny all orders, rebuild truth from denial",
+  "ExactBlocker": "Real external credentials not yet inserted — runbook preconditions not met",
+  "Constraints": []
+}

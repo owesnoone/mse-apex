@@ -1,0 +1,13 @@
+{
+  "required_outputs": [
+    "current_state",
+    "lawful_state",
+    "next_state_candidate",
+    "allowed_transitions",
+    "blocked_transitions",
+    "reasons"
+  ],
+  "forbidden_transitions": [
+    "single-owner-capital-active -> multi-edge-capital-eligible directly without second-owner admission"
+  ]
+}

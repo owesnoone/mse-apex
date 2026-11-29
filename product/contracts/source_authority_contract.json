@@ -1,0 +1,17 @@
+{
+  "required_outputs": [
+    "authority_root",
+    "authority_verdict",
+    "authority_timestamp_utc",
+    "release_artifact_inventory",
+    "release_artifact_hashes",
+    "release_metadata",
+    "command_map"
+  ],
+  "allowed_classifications": [
+    "SOURCE_AUTHORITY_FULLY_MAXED",
+    "SOURCE_AUTHORITY_MAXED_WITH_CONSTRAINTS",
+    "SOURCE_AUTHORITY_STRONGER",
+    "SOURCE_AUTHORITY_BLOCKED_BY_ONE_EXACT_OWNER"
+  ]
+}

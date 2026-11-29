@@ -1,0 +1,16 @@
+{
+  "description": "Final Constraint Death Contract — asserts that all finality convergence packs have zero open constraints. This contract is self-enforcing: if any constraint-bearing pack still has open items, this contract classifies as constrained. FULLY_MAXED means all tracked packs have zero outstanding constraints and finality is sealed.",
+  "phases": [
+    "live-money-printer-finality: zero constraints required",
+    "surface-completeness: zero constraints required",
+    "stale-overwrite-death: zero constraints required",
+    "service-authored-capital-truth: zero constraints required"
+  ],
+  "finality_law": "the machine body cannot claim LIVE_MONEY_PRINTER_FINAL while any finality convergence pack carries open constraints",
+  "allowed_classifications": [
+    "FINAL_CONSTRAINT_DEATH_FULLY_MAXED",
+    "FINAL_CONSTRAINT_DEATH_MAXED_WITH_CONSTRAINTS",
+    "FINAL_CONSTRAINT_DEATH_STRONGER",
+    "FINAL_CONSTRAINT_DEATH_BLOCKED_BY_ONE_EXACT_OWNER"
+  ]
+}

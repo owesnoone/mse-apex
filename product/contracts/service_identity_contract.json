@@ -1,0 +1,8 @@
+{
+  "canonical_pair": [
+    "APEX-PROD",
+    "APEX-LIVE"
+  ],
+  "binary_root": "C:/APEX/product/publish/current/APEX.exe",
+  "single_live_binary": true
+}

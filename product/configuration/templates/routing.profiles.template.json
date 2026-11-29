@@ -1,0 +1,5 @@
+{
+  "binanceProfile": "REPLACE_WITH_BINANCE_PROFILE_TESTNET_OR_MAINNET",
+  "executionMode": "REPLACE_WITH_EXECUTION_MODE_DRY_RUN_OR_TESTNET_OR_MAINNET",
+  "telegramSendEnabled": true
+}

@@ -1,0 +1,23 @@
+{
+  "required_axes": [
+    "symbols",
+    "families",
+    "regimes",
+    "sessions",
+    "holding_behaviors",
+    "structural_motifs",
+    "volatility_states"
+  ],
+  "required_outputs": [
+    "breadth_deltas",
+    "domination_gaps",
+    "stale_biases_killed",
+    "new_domains_entered",
+    "domination_pressure"
+  ],
+  "forbidden_states": [
+    "one-symbol mythology",
+    "one-family orbit",
+    "single-regime comfort"
+  ]
+}

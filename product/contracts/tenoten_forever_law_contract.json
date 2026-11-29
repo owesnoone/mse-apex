@@ -1,0 +1,20 @@
+{
+  "Classification": "FOREVER_LAW_STRONGER",
+  "RegressionProtections": [
+    "filesystem-backed capability inventory blocks stale capability claims",
+    "proof-first rebuild rejects stale states",
+    "validation-freshness audit rejects stale validation",
+    "source-publish parity audit rejects stale binaries",
+    "live-binary parity audit rejects stale service binaries",
+    "stale-overwrite-death law blocks service overwrites of newer truth"
+  ],
+  "StaleServiceRejection": "live-binary-parity-audit-active",
+  "StaleSummaryRejection": "rebuild-requires-fresh-proof-on-every-cycle",
+  "StaleReadinessRejection": "readiness-classifications-rebuilt-from-filesystem-state",
+  "StaleTelegramRejection": "telegram-delivery-proof-required-not-assumed",
+  "StaleNextActionRejection": "next-action-rebuilt-from-real-court-verdicts",
+  "StalePortfolioRejection": "portfolio-truth-rebuilt-from-owner-execution-proof",
+  "ForeverLawVerdict": "FOREVER_LAW_STRONGER",
+  "ExactBlocker": "Real external execution not yet proven — forever-law cannot be fully maxed",
+  "Constraints": [ "Forever-law requires real external execution proof to close the external seam" ]
+}

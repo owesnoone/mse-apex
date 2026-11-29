@@ -1,0 +1,15 @@
+{
+  "description": "Forever 24/7 Operation Contract — asserts that the machine is running its canonical live service loop continuously. This requires canonical services to be running, the firewall to pass, validation truth to be fresh, and all critical runtime surfaces to be present and fresh. A machine that stops cycling is no longer a 24/7 money-printer body.",
+  "forever_247_law": "the live service loop must run continuously — stopped services, stale validation, or stale runtime surfaces all break the 24/7 operation guarantee",
+  "probed_conditions": [
+    "canonical services are running and the firewall passes",
+    "validation truth is fresh (within the stale threshold)",
+    "all critical runtime surfaces are fresh and present"
+  ],
+  "allowed_classifications": [
+    "FOREVER_OPERATION_247_FULLY_MAXED",
+    "FOREVER_OPERATION_247_MAXED_WITH_CONSTRAINTS",
+    "FOREVER_OPERATION_247_STRONGER",
+    "FOREVER_OPERATION_247_BLOCKED_BY_ONE_EXACT_OWNER"
+  ]
+}

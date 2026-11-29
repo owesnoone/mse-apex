@@ -1,0 +1,15 @@
+{
+  "description": "Long-Run Self-Rule Contract — asserts that the machine can govern itself indefinitely: the service loop is active, TruthRefreshSeconds is configured, and forever-audit plus operator-dominion are both maxed. FULLY_MAXED means the machine is self-governing without human intervention.",
+  "self_rule_law": "long-run self-rule requires an active service loop, law-governed truth refresh, and confirmed audit and operator dominion — a machine without self-rule is dependent",
+  "agreement_surfaces": [
+    "service loop is active and firewall passes",
+    "TruthRefreshSeconds is configured for continuous self-rule",
+    "forever-audit and operator-dominion are both maxed"
+  ],
+  "allowed_classifications": [
+    "LONG_RUN_SELF_RULE_FULLY_MAXED",
+    "LONG_RUN_SELF_RULE_MAXED_WITH_CONSTRAINTS",
+    "LONG_RUN_SELF_RULE_STRONGER",
+    "LONG_RUN_SELF_RULE_BLOCKED_BY_ONE_EXACT_OWNER"
+  ]
+}

@@ -1,0 +1,141 @@
+<svg viewBox="0 0 1180 900" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>APEX pipeline: as-is vs to-be</title>
+<desc>Comparison of the current trading pipeline architecture with a duplicated legacy trust layer, versus the target simplified architecture with a single source of truth.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#999999"/>
+</marker>
+</defs>
+<style>
+  .bg { fill: #ffffff; }
+  .title { font: 700 20px system-ui, sans-serif; fill: #1a1a1a; }
+  .box-label { font: 600 12.5px system-ui, sans-serif; fill: #1a1a1a; text-anchor: middle; }
+  .box-sub { font: 400 10.5px system-ui, sans-serif; fill: #666666; text-anchor: middle; }
+  .arrow { stroke: #999999; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+  .col-header { font: 700 15px system-ui, sans-serif; text-anchor: middle; }
+  .box { rx: 8; stroke-width: 1.5; }
+  .box-live { fill: #e8f5e9; stroke: #4caf50; }
+  .box-legacy { fill: #ffebee; stroke: #e53935; }
+  .box-dead { fill: #f5f5f5; stroke: #bdbdbd; }
+  .box-good { fill: #e3f2fd; stroke: #1e88e5; }
+</style>
+<rect class="bg" x="0" y="0" width="1180" height="900"/>
+
+<text x="20" y="28" class="title">Пайплайн APEX: сейчас vs идеал</text>
+<g transform="translate(20,42)">
+  <rect width="12" height="12" class="box box-live"/><text x="17" y="10" class="box-sub" text-anchor="start">реальные данные</text>
+  <rect x="150" width="12" height="12" class="box box-legacy"/><text x="167" y="10" class="box-sub" text-anchor="start">legacy / дубль</text>
+  <rect x="290" width="12" height="12" class="box box-good"/><text x="307" y="10" class="box-sub" text-anchor="start">целевое состояние</text>
+</g>
+
+<text x="300" y="90" class="col-header" fill="#e53935">СЕЙЧАС (as-is)</text>
+<text x="880" y="90" class="col-header" fill="#1e88e5">ИДЕАЛ (to-be)</text>
+
+<line x1="590" y1="70" x2="590" y2="860" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="4,4"/>
+
+<rect x="150" y="110" width="300" height="40" class="box box-live"/>
+<text x="300" y="130" class="box-label">Binance → EdgeLibrary</text>
+<text x="300" y="144" class="box-sub">реальные ордера, единственный факт</text>
+
+<path class="arrow" d="M300,150 L300,175"/>
+
+<rect x="150" y="178" width="300" height="34" class="box box-live"/>
+<text x="300" y="199" class="box-label">execution_session_state.json</text>
+
+<path class="arrow" d="M300,212 L300,237"/>
+
+<rect x="150" y="240" width="300" height="60" class="box box-legacy"/>
+<text x="300" y="260" class="box-label">Court/Factory/Tier/Owner/Capital</text>
+<text x="300" y="274" class="box-sub">параллельный legacy-пайплайн,</text>
+<text x="300" y="287" class="box-sub">не связан с реальной сделкой</text>
+
+<path class="arrow" d="M300,300 L300,325"/>
+
+<rect x="150" y="328" width="300" height="40" class="box box-legacy"/>
+<text x="300" y="348" class="box-label">DominationAssessmentService</text>
+<text x="300" y="362" class="box-sub">~18 состояний классификации</text>
+
+<path class="arrow" d="M300,368 L300,393"/>
+
+<rect x="150" y="396" width="300" height="70" class="box box-legacy"/>
+<text x="300" y="416" class="box-label">Trust-слой (4 файла, 17.6к строк)</text>
+<text x="300" y="430" class="box-sub">RebuiltTrustAssessment /</text>
+<text x="300" y="443" class="box-sub">TrustCapability / TrustConvergence /</text>
+<text x="300" y="456" class="box-sub">TrustFinality — сверяет 2 источника</text>
+
+<path class="arrow" d="M300,466 L300,491"/>
+
+<rect x="150" y="494" width="300" height="36" class="box box-dead"/>
+<text x="300" y="512" class="box-label">~1300 proof-файлов</text>
+<text x="300" y="524" class="box-sub">меньшинство реально читается</text>
+
+<path class="arrow" d="M300,530 L300,555"/>
+
+<rect x="150" y="558" width="140" height="46" class="box box-legacy"/>
+<text x="220" y="578" class="box-label">Telegram BOT</text>
+<text x="220" y="591" class="box-sub">часть строк — legacy</text>
+
+<rect x="310" y="558" width="140" height="46" class="box box-live"/>
+<text x="380" y="578" class="box-label">Mini App</text>
+<text x="380" y="591" class="box-sub">уже читает шаг 1-2</text>
+
+<text x="300" y="630" class="box-sub" font-weight="600">9 шагов, из них 5 — лишний параллельный тракт</text>
+
+<rect x="730" y="110" width="300" height="40" class="box box-live"/>
+<text x="880" y="130" class="box-label">Binance → EdgeLibrary</text>
+<text x="880" y="144" class="box-sub">без изменений</text>
+
+<path class="arrow" d="M880,150 L880,175"/>
+
+<rect x="730" y="178" width="300" height="34" class="box box-live"/>
+<text x="880" y="199" class="box-label">execution_session_state.json</text>
+
+<path class="arrow" d="M880,212 L880,237"/>
+
+<rect x="730" y="240" width="300" height="40" class="box box-good"/>
+<text x="880" y="260" class="box-label">AutonomyCoordinator.ExecuteCycle</text>
+<text x="880" y="274" class="box-sub">только firewall / publish / service-law</text>
+
+<path class="arrow" d="M880,280 L880,305"/>
+
+<rect x="730" y="308" width="300" height="50" class="box box-good"/>
+<text x="880" y="328" class="box-label">MachineTruthService (сильно уменьшен)</text>
+<text x="880" y="342" class="box-sub">форматирует то, что реально в JSON,</text>
+<text x="880" y="355" class="box-sub">без сверки со вторым источником</text>
+
+<path class="arrow" d="M880,358 L880,383"/>
+
+<rect x="730" y="386" width="300" height="36" class="box box-good"/>
+<text x="880" y="404" class="box-label">Proof-файлы — только с читателем</text>
+<text x="880" y="416" class="box-sub">тест или дашборд, не "на всякий случай"</text>
+
+<path class="arrow" d="M880,422 L880,447"/>
+
+<rect x="730" y="450" width="140" height="46" class="box box-good"/>
+<text x="800" y="470" class="box-label">Telegram BOT</text>
+<text x="800" y="483" class="box-sub">100% из JSON шага 2</text>
+
+<rect x="890" y="450" width="140" height="46" class="box box-live"/>
+<text x="960" y="470" class="box-label">Mini App</text>
+<text x="960" y="483" class="box-sub">без изменений</text>
+
+<text x="880" y="522" class="box-sub" font-weight="600">7 шагов, один прямой источник истины</text>
+
+<rect x="730" y="558" width="300" height="150" class="box box-dead"/>
+<text x="880" y="580" class="box-label">Физически исчезает (цель):</text>
+<text x="745" y="600" class="box-sub" text-anchor="start">• CandidateFactory / Court / TierGovernance /</text>
+<text x="745" y="613" class="box-sub" text-anchor="start">  OwnerSelection / CapitalGovernance (папки)</text>
+<text x="745" y="628" class="box-sub" text-anchor="start">• DominationAssessmentService.cs</text>
+<text x="745" y="643" class="box-sub" text-anchor="start">• Trust-слой — весь файл или почти весь</text>
+<text x="745" y="658" class="box-sub" text-anchor="start">• Контракты OwnerVerdict / CapitalVerdict /</text>
+<text x="745" y="671" class="box-sub" text-anchor="start">  TierState / DominationStatus</text>
+<text x="745" y="690" class="box-sub" text-anchor="start" font-style="italic">но: ядро цепи, кормящее liveMoneyPrinterFinality,</text>
+<text x="745" y="703" class="box-sub" text-anchor="start" font-style="italic">реально остаётся — оно не мёртвое</text>
+
+<rect x="20" y="740" width="1140" height="140" rx="8" class="box" fill="#e3f2fd" stroke="#1e88e5"/>
+<text x="590" y="768" class="col-header" fill="#1a1a1a">Где мы сейчас на пути от левой колонки к правой</text>
+<text x="50" y="795" class="box-sub" text-anchor="start" font-size="12">Убрано 136 из ~666 функций trust-слоя (6 проверенных слайсов) · 531 вызов остаётся в цепи Assess()</text>
+<text x="50" y="815" class="box-sub" text-anchor="start" font-size="12">Court/Factory/Tier/Owner/Capital — намеренно НЕ тронуты: гутирование доказанно ломает 16 тестов</text>
+<text x="50" y="835" class="box-sub" text-anchor="start" font-size="12">Telegram/Cockpit уже читают EdgeLibrary напрямую — миграция здесь не нужна (проверено)</text>
+<text x="50" y="855" class="box-sub" text-anchor="start" font-size="12">Права колонка — не "снести всё", а "снести доказанно мёртвое, оставить то, что реально кормит гейт"</text>
+</svg>

@@ -1,0 +1,4 @@
+{
+  "Classification": "SERVICE_TOPOLOGY_STRONGER",
+  "Description": "Service topology closure contract — kills pre-existing service topology seam."
+}

@@ -1,0 +1,13 @@
+{
+  "BTCUSDT": { "MinNotional": 5.0, "StepSize": 0.001, "TickSize": 0.1 },
+  "ETHUSDT": { "MinNotional": 5.0, "StepSize": 0.001, "TickSize": 0.01 },
+  "APTUSDT": { "MinNotional": 5.0, "StepSize": 0.1, "TickSize": 0.001 },
+  "BNBUSDT": { "MinNotional": 5.0, "StepSize": 0.001, "TickSize": 0.01 },
+  "SOLUSDT": { "MinNotional": 5.0, "StepSize": 0.01, "TickSize": 0.001 },
+  "XRPUSDT": { "MinNotional": 5.0, "StepSize": 1.0, "TickSize": 0.0001 },
+  "LTCUSDT": { "MinNotional": 5.0, "StepSize": 0.01, "TickSize": 0.01 },
+  "AVAXUSDT": { "MinNotional": 5.0, "StepSize": 0.01, "TickSize": 0.001 },
+  "DOGEUSDT": { "MinNotional": 5.0, "StepSize": 1.0, "TickSize": 0.00001 },
+  "INJUSDT": { "MinNotional": 5.0, "StepSize": 0.01, "TickSize": 0.001 },
+  "ETCUSDT": { "MinNotional": 5.0, "StepSize": 0.01, "TickSize": 0.001 }
+}

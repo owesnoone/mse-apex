@@ -1,0 +1,13 @@
+{
+  "Classification": "POST_EXTERNAL_TRUTH_STRONGER",
+  "MachineVerdict": "none",
+  "NextAction": "none",
+  "MonetizationTruth": "none",
+  "ExternalReadinessTruth": "none",
+  "AuditTruth": "proof-and-audit-layer-active",
+  "UserFacingCoherence": "external-paths-not-yet-proven",
+  "AllSurfacesAgree": false,
+  "AuthoritativeAction": "none",
+  "AuthoritativeVerdict": "none",
+  "Constraints": []
+}

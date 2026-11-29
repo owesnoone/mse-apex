@@ -1,0 +1,11 @@
+{
+  "Classification": "STABLE_TESTNET_LOOP_STRONGER",
+  "FirstExecutionResult": "first-execution-blocked-no-credentials",
+  "SecondShortCycleResult": "second-cycle-blocked-no-first-cycle",
+  "RepeatedRouteCorrectness": "routing-absent",
+  "RepeatedExchangeCorrectness": "exchange-credentials-absent",
+  "RepeatedTruthRefresh": "truth-rebuild-repeatable-via-operator-exe",
+  "StableLoopVerdict": "stable-loop-not-proven",
+  "ExactBlocker": "No credentials present — stable testnet loop cannot be proven",
+  "Constraints": []
+}

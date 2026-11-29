@@ -1,0 +1,12 @@
+{
+  "Classification": "HARD_SINGLE_OWNER_TRUTH",
+  "AdmittedEdges": [],
+  "AdmittedSymbols": [],
+  "ConcentrationState": "single-owner-single-edge",
+  "DiversificationState": "diversification-not-applicable-single-owner",
+  "CorrelationState": "correlation-not-applicable-single-owner",
+  "CapitalAllocationState": "capital-allocated-single-owner",
+  "MultiEdgeVerdict": "HARD_SINGLE_OWNER_TRUTH",
+  "ExactBlocker": "No lawful second-owner — multi-edge capital ascension is not open",
+  "Constraints": [ "Multi-edge requires lawful second-owner admission first" ]
+}

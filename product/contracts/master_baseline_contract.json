@@ -1,0 +1,21 @@
+{
+  "name": "master_baseline_contract",
+  "description": "Master baseline refreeze — captures the exact current state of all major surfaces before the master endgame wave.",
+  "classifications": [
+    "MASTER_BASELINE_CONFIRMED",
+    "MASTER_BASELINE_CONFIRMED_WITH_CONSTRAINTS",
+    "MASTER_BASELINE_STALE",
+    "MASTER_BASELINE_BLOCKED_BY_ONE_EXACT_OWNER"
+  ],
+  "surfaces": [
+    "lawful-state",
+    "machine-verdict",
+    "next-action",
+    "trust-verdict",
+    "money-verdict",
+    "secret-readiness",
+    "deployment-state",
+    "proof-audit-state",
+    "external-readiness"
+  ]
+}

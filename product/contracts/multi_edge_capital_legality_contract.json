@@ -1,0 +1,22 @@
+{
+  "required_outputs": [
+    "ambiguity_status",
+    "legality_status",
+    "single_owner_exploit_law",
+    "second_owner_law",
+    "multi_edge_ambiguity_rejection",
+    "multi_edge_legality_admission",
+    "concentration_analysis",
+    "diversification_analysis",
+    "correlation_analysis",
+    "empire_readiness_classification",
+    "empire_readiness_verdict",
+    "final_decision",
+    "admitted_edge_count"
+  ],
+  "forbidden_states": [
+    "ambiguous multi-edge",
+    "fake empire readiness",
+    "correlated-failure comfort"
+  ]
+}

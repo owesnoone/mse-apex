@@ -1,0 +1,21 @@
+{
+  "required_outputs": [
+    "lawful_state",
+    "next_action",
+    "final_capital_verdict",
+    "summary",
+    "why_exact"
+  ],
+  "allowed_verdicts": [
+    "HARD_SINGLE_OWNER_TRUTH",
+    "SECOND_OWNER_ADMITTED",
+    "MULTI_EDGE_CAPITAL_ASCENSION",
+    "BLOCKED_ON_ONE_EXACT_OWNER"
+  ],
+  "allowed_next_actions": [
+    "EXECUTE_ONE_EXACT_SECOND_OWNER_COURT_WAVE",
+    "EXECUTE_ONE_EXACT_CAPITAL_ASCENSION_WAVE",
+    "EXECUTE_ONE_EXACT_MULTI_EDGE_LAW_WAVE",
+    "HOLD_FOR_ONE_EXACT_OWNER"
+  ]
+}

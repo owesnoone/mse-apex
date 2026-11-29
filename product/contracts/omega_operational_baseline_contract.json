@@ -1,0 +1,13 @@
+{
+  "Classification": "OPERATIONAL_BASELINE_CONFIRMED_WITH_CONSTRAINTS",
+  "LawfulState": "INTERNAL_MACHINE_STRONG_BUT_EXTERNALS_NOT_READY",
+  "MachineVerdict": "INTERNAL_MACHINE_STRONG_BUT_EXTERNALS_NOT_READY",
+  "NextAction": "EXECUTE_ONE_EXACT_TESTNET_WAVE",
+  "ExternalSecretStatus": "real-secrets-absent",
+  "RoutingStatus": "routing-profile-absent",
+  "BinanceStatus": "BINANCE_TESTNET_STRONGER",
+  "TelegramStatus": "TELEGRAM_REALITY_STRONGER",
+  "MonetizationStatus": "EXTERNAL_MONETIZATION_STRONGER",
+  "NamedSeams": [ "SCM-cutover seam: service stop/start requires elevation" ],
+  "Constraints": [ "Real secrets or routing profile absent — baseline has constraints" ]
+}

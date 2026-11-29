@@ -1,0 +1,18 @@
+{
+  "name": "deployment_closure_final_contract",
+  "description": "Deployment closure finality — source/publish/live parity, nested candidate deletion, service stop/start seam, admin/elevation seam, and firewall pass law.",
+  "classifications": [
+    "DEPLOYMENT_CLOSURE_FULLY_MAXED",
+    "DEPLOYMENT_CLOSURE_MAXED_WITH_CONSTRAINTS",
+    "DEPLOYMENT_CLOSURE_STRONGER",
+    "DEPLOYMENT_CLOSURE_BLOCKED_BY_ONE_EXACT_OWNER"
+  ],
+  "surfaces": [
+    "source-publish-parity",
+    "nested-candidate-clean",
+    "service-stop-seam",
+    "admin-seam",
+    "firewall-status",
+    "deployment-verdict"
+  ]
+}

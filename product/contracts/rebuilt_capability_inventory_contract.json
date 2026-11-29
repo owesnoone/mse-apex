@@ -1,0 +1,26 @@
+{
+  "classification_states": [
+    "CAPABILITY_INVENTORY_FULLY_MAXED",
+    "CAPABILITY_INVENTORY_MAXED_WITH_CONSTRAINTS",
+    "CAPABILITY_INVENTORY_STRONGER",
+    "CAPABILITY_INVENTORY_BLOCKED_BY_ONE_EXACT_OWNER"
+  ],
+  "required_categories": [
+    "applications",
+    "domains",
+    "platform_modules",
+    "runtime_surfaces",
+    "control_policies",
+    "services",
+    "commands",
+    "proof_report_exports"
+  ],
+  "required_fields": [
+    "PresentCount",
+    "PartialCount",
+    "MissingCount",
+    "MissingCapabilities",
+    "PartialCapabilities",
+    "Constraints"
+  ]
+}

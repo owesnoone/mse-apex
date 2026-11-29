@@ -1,0 +1,11 @@
+{
+  "Classification": "HARD_SINGLE_OWNER_TRUTH",
+  "SuccessorShortlist": [],
+  "SecondOwnerAdmitted": false,
+  "MultiEdgeLegal": false,
+  "FakeEmpireRejected": true,
+  "PortfolioUtilityLaw": "portfolio-utility-requires-second-owner-admission",
+  "ExactBlocker": "none",
+  "Verdict": "HARD_SINGLE_OWNER_TRUTH",
+  "Constraints": []
+}

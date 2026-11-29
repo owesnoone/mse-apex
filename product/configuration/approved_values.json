@@ -1,0 +1,98 @@
+{
+  "_what": "THE GATE BETWEEN A DECISION AND REAL MONEY. Every tunable an ENABLED edge carries must appear here with the evidence that produced it. ValidationSuite reads this file and halts the deploy on any value in edge_library.json that is not listed. Adding a row is deliberate and costs one line; changing a live risk setting without one is now impossible rather than merely discouraged.",
+
+  "_why": "2026-08-14: riskPerTradePct 6 -> 10 and maxGrossExposurePct 85 -> 160 reached a real-money account, argued from a bench that modelled 80 symbols with a dead mark cache and a silently disabled stop. Both were reverted the same day. NOTHING COULD HAVE CAUGHT THEM: ValidationSuite gates the CODE and never reads the config, so the file holding risk, stop width, slot count and leverage was the one file no gate looked at.",
+
+  "_how_to_change_a_value": "Measure it. Add the row here with source and date. Then edit edge_library.json. If a value must ship ahead of its measurement, set \"operator_override\" with a reason and a date -- that is allowed, logged and visible, which is the whole point. What is not allowed is a value nobody can account for.",
+
+  "_evidence_lives_in": "product/docs/architecture/measured-surface.md -- the measured parameter surface. product/docs/architecture/edge-registry.md -- the edges and the six-criterion bar. storage/research/trials_ledger.jsonl -- what each look cost.",
+
+  "edges": {
+    "funding_momentum_neutral": {
+      "thresholdBps": {
+        "value": 2,
+        "source": "measured-surface.md :: Threshold -- CONFIRMED at 2 bps",
+        "measured_utc": "2026-08-14",
+        "note": "Confirmed against 1 / 3 / 4 on the corrected bench. thr=4 matches on return and loses on drawdown, negative quarters and concentration."
+      },
+      "holdIntervals": {
+        "value": 6,
+        "source": "measured-surface.md :: Hold -- CONFIRMED at 48h, and it is a SPIKE",
+        "measured_utc": "2026-08-14",
+        "note": "Confirmed against 24h / 72h / 96h. Both neighbours put over half their result in one quarter. A spike, not a plateau -- which is a standing caution about 48h itself."
+      },
+      "catastropheStopBps": {
+        "value": 1600,
+        "source": "measured-surface.md :: Stop -- CONFIRMED at 1600 bps",
+        "measured_utc": "2026-08-14",
+        "note": "Confirmed against 800 / 1200 / 2400. Tightening is strongly negative; 2400 is a near-tie that loses on negative quarters."
+      },
+      "riskPerTradePct": {
+        "value": 6,
+        "source": "measured-surface.md :: Risk -- pure leverage, and 8% breaches the survivability line",
+        "measured_utc": "2026-08-14",
+        "note": "Sharpe barely moves across 4/6/8, the signature of leverage rather than a different strategy. 8% lands on a 39.8% modelled drawdown. Reverted from 10 on 2026-08-14 when the bench that justified it was found broken."
+      },
+      "maxConcurrent": {
+        "value": 16,
+        "source": "REVERTED 2026-08-21: that verify ran a gross-ceiling model that REFUSES entries where SizePortfolio SCALES them. Under the corrected model no slot count clears the empirical bar 3.38, and 24 loses to 16 on CAGR, drawdown and negative quarters.",
+        "measured_utc": "2026-08-21",
+        "note": "SHIPPED 24 ON 2026-08-21 AND REVERTED THE NEXT DAY. This note argued for the 20-30 band for two weeks and every measurement behind it was computed on a gross-ceiling model that REFUSES entries at the 85% ceiling. SizePortfolio SCALES: scale = grossCap / gross, uniformly over the whole book. The account settles it -- 16 slots predicts $15.76 per position against an observed big mode of $15.4-16.5, 24 predicts $10.30 against observed new entries of $10.3-10.4, and the refusal model predicts $17.34 and matches neither. CORRECTED TABLE, and the direction reverses: 16 -> CAGR 56.8% / Sharpe 1.14 / maxDD 23.5% / t_NW 1.91 / 3 losing quarters of 12; 20 -> 41.0% / 0.97 / 31.6% / 1.62 / 4; 24 -> 47.2% / 1.34 / 29.2% / 2.16 / 5; 28 -> 56.4% / 1.67 / 31.4% / 2.63 / 4. Nothing clears the empirical bar 3.38, the incumbent included, and 24 is WORSE than 16 on CAGR, drawdown and losing quarters -- winning only on Sharpe and on a t that does not clear. Under the refusal model 24 beat 16 on all four at once. WITHDRAWN with it: 'the incumbent is the configuration that cannot prove itself' -- that rested on time_to_proof.py reading ~166 days at 24 against ~734 at 16, computed on the same wrong sizing, and the burn-in has since been re-measured at ~20 months to significance in the regime the account is actually trading. The capital objection recorded on 2026-08-20 stands untouched and is now moot for this parameter. Reverting is itself trivially reversible; 16 is the configuration with three years of history behind it. See measured-surface.md, section 3. PRIOR NOTE, kept because it is the argument this measurement overturned: The 20-30 band beats 16 on return, Sharpe AND drawdown. THE SPIKE OBJECTION IN THIS NOTE WAS OVERTURNED and the note outlived it: slot_plateau.py measured the points the coarse grid skipped and 24 clears the STRICT Sidak bar at t_NW 4.65 vs 4.382, no empirical-bar argument needed. Two later measurements bound the decision. (1) 2026-08-18: shipping slots AND the tighter neutrality together gives Sharpe 1.99 where slots alone gives 2.90 -- the axes do not compose, so this is a one-parameter change or nothing. (2) 2026-08-20: the $5-floor table in measured-surface.md used the MEAN, and the live book is bimodal -- four positions at ~$6 (all SHORT, scaled by neutrality-by-sizing) against twelve at ~$15.5. Scaled to 24 slots at today $296.70 equity, a QUARTER of the book lands under the exchange floor at zero drawdown, and the p25 position reaches it after 23% drawdown, not 51%. Separately, time_to_proof.py finds 16 slots needs ~734 days of account data to reach t=2.0 against ~166 at 24 -- so the incumbent is also the configuration that cannot prove itself. The DIRECTION is unanimous across full history, neutral-by-sizing and the 2026Q1-on era; the PEAK is not (fastest is 24/24/28/20 across those four cuts). Still an open operator decision, but no longer for the reason this note used to give: the objection is now capital, not significance."
+      },
+      "maxNetExposurePctOfGross": {
+        "value": 20,
+        "source": "measured-surface.md :: Neutrality limit -- monotone, tighter is better",
+        "measured_utc": "2026-08-14",
+        "note": "10% measures better (t 2.45 vs 2.21, zero losing quarters) but is below the bar and does NOT tighten the book -- book-level net is a basket constraint, not an invariant. See measurement-integrity-2026-08-14.md."
+      },
+      "trailingMfeTriggerBps": {
+        "value": 0,
+        "source": "edge-registry.md :: trailing MFE disabled by bench proof",
+        "measured_utc": "2026-07-30",
+        "note": "Disabled deliberately. Take-profit destroys this edge -- structural axes swept 2026-08-07."
+      },
+      "trailingMfeGivebackPct": {
+        "value": 0,
+        "source": "edge-registry.md :: trailing MFE disabled by bench proof",
+        "measured_utc": "2026-07-30",
+        "note": "Paired with trailingMfeTriggerBps; both off."
+      }
+    }
+  },
+
+  "risk": {
+    "maxGrossExposurePct": {
+      "value": 85,
+      "source": "edge_library.json :: risk._grossCapDecision2026_08_14, reverted",
+      "measured_utc": "2026-08-14",
+      "note": "THIS is the leverage knob, not riskPerTradePct: SizePortfolio fills slots until openNotional would exceed equity * this pct. Raised to 160 and reverted the same day when the bench behind it was found broken. Live book sits at 67-78% against this ceiling."
+    },
+    "maxSingleNotionalPct": {
+      "value": 10,
+      "source": "edge-registry.md :: single-name cap",
+      "measured_utc": "2026-08-05",
+      "note": "Per-position ceiling, binds above riskPerTradePct only if an edge asks for more."
+    },
+    "maxConcurrent": {
+      "value": 30,
+      "source": "portfolio-level ceiling above the per-edge maxConcurrent",
+      "measured_utc": "2026-08-05",
+      "note": "Global cap across all edges; the per-edge 16 binds first while one edge is enabled."
+    },
+    "antiWhipsawCooldownHours": {
+      "value": 8,
+      "source": "edge-registry.md :: anti-whipsaw cooldown, deployed 2026-08-01",
+      "measured_utc": "2026-08-01",
+      "note": "89 of 146 real stops were same-symbol whipsaw costing ~$9.94; re-tested at the live 75bps/3bps params before shipping."
+    }
+  },
+
+  "circuitBreaker": {
+    "maxDrawdownPct": {
+      "value": 30,
+      "source": "edge_library.json :: circuitBreaker._thresholdDecision",
+      "measured_utc": "2026-08-07",
+      "note": "15 -> 30 alongside riskPerTradePct 3 -> 6: at 6% the bench models a 14% drawdown, so a 15% breaker would fire on ordinary variation. Against the restored 311.52 peak this halts new entries at 218.06."
+    }
+  }
+}

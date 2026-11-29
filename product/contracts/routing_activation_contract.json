@@ -1,0 +1,10 @@
+{
+  "Classification": "ROUTING_STRONGER",
+  "ActiveProfile": "no-profile-active",
+  "ExecutionMode": "TESTNET_ONLY",
+  "TestnetBinding": "testnet-credential-absent",
+  "ActivationProof": "no-activation-proof-yet",
+  "NoAmbiguityVerdict": "route-ambiguous-no-credentials",
+  "ExactBlocker": "Binance testnet credential absent — cannot activate testnet route",
+  "Constraints": []
+}

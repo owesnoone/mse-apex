@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["botToken", "chatId", "sendEnabled"],
+  "properties": {
+    "botToken": { "type": "string", "minLength": 1 },
+    "chatId": { "type": "string", "minLength": 1 },
+    "sendEnabled": { "type": "boolean" },
+    "commandRepliesEnabled": { "type": "boolean" },
+    "commandPollLimit": { "type": "integer", "minimum": 1, "maximum": 10 },
+    "commandMinIntervalSec": { "type": "integer", "minimum": 1, "maximum": 60 }
+  }
+}

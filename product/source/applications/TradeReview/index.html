@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>APEX | Журнал сделок</title>
+  <style>/* APP_CSS */</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true">A</span> APEX</a>
+      <nav aria-label="Разделы отчёта">
+        <a href="#overview">Обзор</a>
+        <a href="#trades">Сделки</a>
+        <a href="#exchange">Сверка</a>
+      </nav>
+      <span class="local"><span></span> Офлайн</span>
+    </div>
+  </header>
+  <main>
+    <section id="overview" aria-labelledby="title">
+      <div class="intro">
+        <div>
+          <p class="context" id="dataset-label"></p>
+          <h1 id="title">Журнал сделок</h1>
+          <p class="subtitle" id="archive-range"></p>
+        </div>
+        <button id="export" class="button primary" type="button">Скачать CSV <span aria-hidden="true">↓</span></button>
+      </div>
+      <div class="metrics">
+        <article class="metric"><span>Записи в журнале</span><strong id="metric-count">—</strong><small id="metric-coverage"></small></article>
+        <article class="metric"><span>Номинал входов</span><strong id="metric-notional">—</strong><small>По данным журнала</small></article>
+        <article class="metric"><span>Итог по журналу</span><strong id="metric-net">—</strong><small>Учтённый PnL</small></article>
+        <article class="metric"><span>Доля прибыльных</span><strong id="metric-win">—</strong><small>Среди записей с исполнением</small></article>
+      </div>
+    </section>
+    <div class="overview-grid">
+      <section class="card plot-panel" aria-labelledby="plot-title">
+        <div class="card-heading">
+          <div><h2 id="plot-title">Накопленный PnL</h2><p>По журналу · в долларах</p></div>
+          <div class="plot-range" role="group" aria-label="Период графика">
+            <button type="button" data-days="7" aria-pressed="false">7 дней</button>
+            <button type="button" data-days="30" aria-pressed="false">30 дней</button>
+            <button type="button" data-days="0" aria-pressed="true">Весь архив</button>
+          </div>
+        </div>
+        <canvas id="chart" role="img" aria-label="Накопленный результат по журналу сделок"></canvas>
+      </section>
+      <section id="exchange" class="card exchange-panel" aria-labelledby="exchange-title">
+        <div class="card-heading"><div><h2 id="exchange-title">Сверка с биржей</h2><p id="exchange-coverage"></p></div></div>
+        <dl id="exchange-metrics" class="exchange-metrics"></dl>
+        <p class="footnote" id="exchange-note"></p>
+        <details id="exchange-detail" hidden>
+          <summary>Разбивка по инструментам</summary>
+          <div class="table-wrap compact">
+            <table><thead><tr><th scope="col">Инструмент</th><th scope="col" class="numeric">Комиссии</th><th scope="col" class="numeric">Фандинг</th><th scope="col" class="numeric">Итог</th></tr></thead><tbody id="exchange-symbols"></tbody></table>
+          </div>
+        </details>
+      </section>
+    </div>
+    <section id="trades" class="card trades-panel" aria-labelledby="trades-title">
+      <div class="card-heading">
+        <div><h2 id="trades-title">История закрытий</h2><p>Выберите сделку, чтобы увидеть расчёт и источник значений.</p></div>
+        <span class="count-tag" id="result-count" aria-live="polite"></span>
+      </div>
+      <div class="filters">
+        <label>Инструмент<input id="search" type="search" placeholder="Например, BTCUSDT"></label>
+        <label>Направление<select id="side"><option value="">Любое</option><option value="LONG">Long</option><option value="SHORT">Short</option></select></label>
+        <label>Причина закрытия<select id="reason"><option value="">Все причины</option></select></label>
+        <label>Сортировка<select id="sort"><option value="new">Сначала новые</option><option value="old">Сначала старые</option><option value="profit">Выше PnL</option><option value="loss">Ниже PnL</option><option value="notional">Больше номинал</option></select></label>
+      </div>
+      <div class="table-wrap" tabindex="0" aria-label="Таблица сделок, с горизонтальной прокруткой">
+        <table class="trade-table">
+          <thead><tr><th scope="col">Инструмент</th><th scope="col">Выход, UTC</th><th scope="col" class="numeric">Цена входа</th><th scope="col" class="numeric">Цена выхода</th><th scope="col" class="numeric">Номинал</th><th scope="col" class="numeric">PnL</th><th scope="col">Причина</th></tr></thead>
+          <tbody id="trade-rows"></tbody>
+        </table>
+      </div>
+      <div class="pagination"><span id="page-range"></span><div><button id="previous" type="button" aria-label="Предыдущая страница">←</button><button id="next" type="button" aria-label="Следующая страница">→</button></div></div>
+    </section>
+    <footer class="footer"><span id="integrity"></span><details id="archive-hash" hidden><summary>SHA-256 журнала</summary><code id="hash-value"></code></details></footer>
+    <p id="feedback" class="sr-only" role="status"></p>
+  </main>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <form method="dialog"><button class="close button" value="close" aria-label="Закрыть карточку">×</button></form>
+    <p class="context" id="detail-caption"></p>
+    <h2 id="detail-title"></h2>
+    <div id="detail-net" class="detail-net"></div>
+    <dl id="detail-fields" class="detail-grid"></dl>
+    <p id="detail-note" class="footnote"></p>
+  </dialog>
+  <script id="apex-data" type="application/json">__APEX_DATA_JSON__</script>
+  <script>/* APP_JS */</script>
+</body>
+</html>

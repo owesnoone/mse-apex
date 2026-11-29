@@ -1,0 +1,15 @@
+{
+  "description": "Proof Supremacy Contract — asserts that all core proof files in runtime/proofs/ are present and fresh. FULLY_MAXED means every proof file is present, the finality-seal is at FULLY_MAXED, and the live money-printer verdict provides a lawful anchor.",
+  "proof_law": "proof supremacy requires every core proof file to exist and be fresh — a missing or stale proof is a gap in the machine's truth surface",
+  "agreement_surfaces": [
+    "all core proof files are present",
+    "finality-seal is at FULLY_MAXED",
+    "live money-printer verdict provides a lawful anchor"
+  ],
+  "allowed_classifications": [
+    "PROOF_SUPREMACY_FULLY_MAXED",
+    "PROOF_SUPREMACY_MAXED_WITH_CONSTRAINTS",
+    "PROOF_SUPREMACY_STRONGER",
+    "PROOF_SUPREMACY_BLOCKED_BY_ONE_EXACT_OWNER"
+  ]
+}

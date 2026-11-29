@@ -1,0 +1,15 @@
+{
+  "required_outputs": [
+    "weak_successor_death",
+    "stale_successor_death",
+    "loser_lineage_penalty",
+    "clone_denial",
+    "queue_purge",
+    "false_predator_demotion"
+  ],
+  "forbidden_states": [
+    "zombie successor domination",
+    "false predator promotion",
+    "clone revival"
+  ]
+}

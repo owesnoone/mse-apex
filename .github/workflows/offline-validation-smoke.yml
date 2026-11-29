@@ -1,0 +1,124 @@
+name: APEX isolated ValidationSuite staged smoke
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/offline-validation-smoke.yml'
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Validation scope
+        type: choice
+        options: [smoke, full, runtime]
+        default: smoke
+
+permissions:
+  contents: read
+
+jobs:
+  isolated-path-smoke:
+    name: Isolated Windows validation with blocked outbound traffic
+    runs-on: windows-2022
+    timeout-minutes: 40
+    steps:
+      - name: Checkout without persistent credentials
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Discover MSBuild
+        uses: microsoft/setup-msbuild@v3
+        with:
+          msbuild-architecture: x64
+      - name: Compile only — do not execute services
+        shell: pwsh
+        run: |
+          msbuild 'product\workspace\APEX.sln' -target:Rebuild -property:Configuration=Release '-property:Platform=Any CPU' -property:RunPostBuildEvent=Never -verbosity:minimal -nologo
+      - name: Set isolated roots and firewall rule (fail closed)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $secrets = Join-Path $env:RUNNER_TEMP 'apex-validation-empty-secrets'
+          New-Item -ItemType Directory -Path $secrets -Force | Out-Null
+          $product = (Resolve-Path 'product').Path
+          "APEX_PRODUCT_ROOT=$product" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "APEX_SECRETS_ROOT=$secrets" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          'APEX_MOCK_EXCHANGE=true' | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          'APEX_VALIDATION=1' | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          $profiles = Get-NetFirewallProfile
+          if (@($profiles | Where-Object { -not $_.Enabled }).Count -gt 0) { throw 'Windows firewall is disabled; refusing to execute tests' }
+          $exe = (Resolve-Path 'product\tests\EndgameTests\bin\Release\ValidationSuite.exe').Path
+          New-NetFirewallRule -DisplayName 'APEX isolated ValidationSuite outbound block' -Direction Outbound -Program $exe -Action Block -Profile Any -Enabled True | Out-Null
+          $rule = Get-NetFirewallRule -DisplayName 'APEX isolated ValidationSuite outbound block'
+          if (-not $rule -or $rule.Enabled -ne 'True' -or $rule.Action -ne 'Block') { throw 'Outbound deny rule could not be verified; refusing tests' }
+      - name: Stage a disposable publish fixture
+        if: inputs.scope == 'full'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $publish = Join-Path $env:APEX_PRODUCT_ROOT 'publish/current'
+          New-Item -ItemType Directory -Path $publish -Force | Out-Null
+          foreach ($file in @(
+            @{ Project = 'Launcher'; Name = 'APEX.exe' },
+            @{ Project = 'Operator'; Name = 'operator.exe' }
+          )) {
+            $source = Join-Path $env:APEX_PRODUCT_ROOT "source/applications/$($file.Project)/bin/Release/$($file.Name)"
+            $target = Join-Path $publish $file.Name
+            Copy-Item -LiteralPath $source -Destination $target
+            (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash.ToLowerInvariant() |
+              Set-Content -LiteralPath "$target.sha256" -Encoding utf8
+            New-NetFirewallRule -DisplayName "APEX disposable $($file.Name) outbound block" -Direction Outbound -Program $target -Action Block -Profile Any -Enabled True | Out-Null
+          }
+          Set-Content -LiteralPath (Join-Path $publish 'APEX.root_hint.txt') -Value $env:APEX_PRODUCT_ROOT -Encoding utf8
+          $control = Join-Path (Split-Path $env:APEX_PRODUCT_ROOT -Parent) 'runtime/control'
+          New-Item -ItemType Directory -Path $control -Force | Out-Null
+          Copy-Item -LiteralPath (Join-Path $env:APEX_PRODUCT_ROOT 'configuration/defaults/discovery_policy.json') -Destination $control
+      - name: Run full offline ValidationSuite
+        if: inputs.scope == 'full'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $exe = 'product/tests/EndgameTests/bin/Release/ValidationSuite.exe'
+          & $exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run safe staged categories — network blocked, no production secrets
+        if: inputs.scope != 'full' && inputs.scope != 'runtime'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $exe = 'product\tests\EndgameTests\bin\Release\ValidationSuite.exe'
+          $failed = @()
+          foreach ($category in @('Path', 'Disk', 'OneKernel', 'External', 'ExecutionIntentTZ', 'EdgeDiscovery', 'RuntimeBoundaryTZ')) {
+            Write-Output "::group::ValidationSuite category $category"
+            & $exe --category $category
+            $code = $LASTEXITCODE
+            Write-Output "::endgroup::"
+            if ($code -ne 0) {
+              Write-Output "FAILED category $category (exit $code)"
+              $failed += $category
+            } else {
+              Write-Output "PASSED category $category"
+            }
+          }
+          if ($failed.Count -gt 0) { throw ('Failed categories: ' + ($failed -join ', ')) }
+      - name: Run execution and policy categories separately
+        if: inputs.scope == 'runtime'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $exe = 'product/tests/EndgameTests/bin/Release/ValidationSuite.exe'
+          $failed = @()
+          foreach ($category in @('ExecutionRuntime', 'RuntimePolicyActivation')) {
+            Write-Output "::group::ValidationSuite category $category"
+            $lines = @(& $exe --category $category)
+            $code = $LASTEXITCODE
+            $lines | Write-Output
+            $selected = @($lines | Select-String -Pattern ('^\[' + [regex]::Escape($category) + '\]'))
+            $passes = @($selected | Select-String -Pattern ': PASS \([0-9]+ms\)$')
+            $skipped = @($lines | Select-String -Pattern '^\[.+\].+: SKIPPED\b')
+            Write-Output "$($category): exit=$code, selected=$($selected.Count), passed=$($passes.Count), other skipped=$($skipped.Count)"
+            Write-Output "::endgroup::"
+            if ($code -ne 0 -or $selected.Count -ne 1 -or $passes.Count -ne 1) {
+              $failed += $category
+            }
+          }
+          if ($failed.Count) { throw ('Failed categories: ' + ($failed -join ', ')) }

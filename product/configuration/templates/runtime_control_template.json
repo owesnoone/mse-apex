@@ -1,0 +1,5 @@
+{
+  "long_run": "copy defaults/long_run.json to runtime/control/long_run.json",
+  "service_policy": "copy defaults/service_policy.json to runtime/control/service_policy.json",
+  "runtime_policy": "copy defaults/runtime_policy.json to runtime/control/runtime_policy.json"
+}

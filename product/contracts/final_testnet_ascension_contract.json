@@ -1,0 +1,12 @@
+﻿{
+  "Classification": "INTERNAL_MACHINE_STRONG_BUT_EXTERNALS_NOT_READY",
+  "BinanceVerdict": "BINANCE_TESTNET_STRONGER",
+  "TelegramVerdict": "TELEGRAM_REALITY_STRONGER",
+  "OwnerMonetizationVerdict": "none",
+  "PostExecutionTruthVerdict": "POST_EXTERNAL_TRUTH_STRONGER",
+  "LawfulState": "INTERNAL_MACHINE_STRONG_BUT_EXTERNALS_NOT_READY",
+  "NextAction": "EXECUTE_ONE_EXACT_TESTNET_WAVE",
+  "ExactBlocker": "Neither Binance testnet nor Telegram reality is fully maxed",
+  "Verdict": "INTERNAL_MACHINE_STRONG_BUT_EXTERNALS_NOT_READY",
+  "Constraints": []
+}

@@ -1,0 +1,11 @@
+{
+  "Classification": "EXECUTION_QUALITY_STRONGER",
+  "FillNoFillState": "no-execution-attempted",
+  "RejectionLatencySlippageState": "no-external-execution-to-measure",
+  "PacingState": "pacing-not-applicable-no-execution",
+  "DamageContainmentState": "no-damage-possible-no-execution",
+  "ExploitHoldThrottleDenyState": "no-external-interaction",
+  "ExecutionQualityVerdict": "no-external-execution-to-classify",
+  "ExactBlocker": "No real execution performed — execution quality cannot be classified",
+  "Constraints": [ "Real Binance testnet execution required before execution quality can be classified" ]
+}

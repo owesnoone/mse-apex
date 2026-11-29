@@ -1,0 +1,23 @@
+{
+  "Classification": "OPERATOR_RUNBOOK_STRONGER",
+  "ExactSteps": [
+    "1. Load external vault secrets into secrets/binance/testnet.json and secrets/telegram/bot.json",
+    "2. Validate secrets schema against product/contracts/schemas/",
+    "3. Activate testnet routing profile in secrets/market/routing.profiles.json",
+    "4. Run operator.exe rebuild-machine-truth to confirm OPERATIONAL_BASELINE_CONFIRMED",
+    "5. Execute first owner-bound Binance testnet order",
+    "6. Verify Telegram startup and execution telemetry is delivered",
+    "7. Run second short cycle to confirm repeatability",
+    "8. Run operator.exe rebuild-machine-truth to rebuild post-operation truth"
+  ],
+  "Prechecks": [ "Secrets vault accessible", "Binance testnet API endpoint reachable", "Telegram bot token valid" ],
+  "ExecutionTrigger": "operator.exe rebuild-machine-truth",
+  "VerificationSteps": [
+    "omega_operational_baseline_contract.json Classification = OPERATIONAL_BASELINE_CONFIRMED",
+    "omega_binance_execution_contract.json Classification = BINANCE_TESTNET_FULLY_MAXED or BINANCE_TESTNET_MAXED_WITH_CONSTRAINTS",
+    "omega_telegram_telemetry_contract.json DeliveryVerdict = delivered"
+  ],
+  "RollbackPath": "Set omega_final_testnet_operation_court_contract.json Verdict = INTERNAL_MACHINE_STRONG_BUT_EXTERNALS_NOT_READY and document exact blocker",
+  "ExactBlocker": "Real credentials not present — runbook is exact but preconditions not met",
+  "Constraints": [ "Binance testnet.json or Telegram bot.json absent from secrets vault" ]
+}

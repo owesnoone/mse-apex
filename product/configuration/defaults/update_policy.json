@@ -1,0 +1,6 @@
+{
+  "ExplicitApprovalRequired": true,
+  "VerifyHashesBeforeCutover": true,
+  "RejectBadPublish": true,
+  "AllowRollback": true
+}

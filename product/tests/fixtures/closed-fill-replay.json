@@ -1,0 +1,11 @@
+{
+  "Symbol": "REPLAYUSDT",
+  "EntryMs": 1700000000000,
+  "ExitMs": 1700000005000,
+  "OrderId": 9001,
+  "EntryPrice": 100,
+  "MarkPrice": 98,
+  "FillPrice": 99,
+  "Notional": 1000,
+  "ExpectedRealizedUsd": -10.36
+}

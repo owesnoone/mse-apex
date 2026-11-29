@@ -1,0 +1,33 @@
+{
+  "required_outputs": [
+    "lawful_state",
+    "next_action",
+    "machine_verdict",
+    "capital_class",
+    "trust_class",
+    "source_authority_result",
+    "publish_convergence_result",
+    "live_payload_result",
+    "service_authored_capital_result",
+    "stale_overwrite_result",
+    "twenty_four_seven_verdict"
+  ],
+  "allowed_classifications": [
+    "LIVE_MONEY_PRINTER_FULLY_MAXED",
+    "LIVE_MONEY_PRINTER_MAXED_WITH_CONSTRAINTS",
+    "LIVE_MONEY_PRINTER_STRONGER",
+    "LIVE_MONEY_PRINTER_BLOCKED_BY_ONE_EXACT_OWNER"
+  ],
+  "allowed_machine_verdicts": [
+    "LIVE_MONEY_PRINTER_FINAL",
+    "LIVE_MONEY_PRINTER_FINAL_WITH_CONSTRAINTS",
+    "REBUILT_MACHINE_TRUSTED_BUT_NOT_LIVE_CONVERGED",
+    "BLOCKED_ON_ONE_EXACT_OWNER"
+  ],
+  "allowed_next_actions": [
+    "HOLD_FOR_ONE_EXACT_OWNER",
+    "EXECUTE_ONE_EXACT_REBUILD_CLOSURE_WAVE",
+    "EXECUTE_ONE_EXACT_LIVE_CONVERGENCE_WAVE",
+    "HOLD_FOR_ONE_EXACT_OWNER_AND_LIVE_PARITY"
+  ]
+}

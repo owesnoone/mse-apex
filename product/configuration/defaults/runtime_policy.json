@@ -1,0 +1,10 @@
+{
+  "ProductionMode": false,
+  "MaxLogBytes": 262144,
+  "MaxProofFiles": 16,
+  "MaxReportFiles": 12,
+  "MaxDiscoveryBranches": 36,
+  "StaleSurfaceSeconds": 3600,
+  "MoneyPrinterPolicyFloor": 0.0000,
+  "MinFullyLoadedMoveToCostRatio": 0.5
+}

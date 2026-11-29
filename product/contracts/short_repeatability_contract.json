@@ -1,0 +1,10 @@
+{
+  "Classification": "SHORT_REPEATABILITY_STRONGER",
+  "SecondCycleAttempted": "no-second-cycle-attempted",
+  "RepeatedRouteCorrectness": "no-repeated-route-proven",
+  "RepeatedExchangeCorrectness": "no-repeated-exchange-proven",
+  "RepeatedTelegramCorrectness": "no-repeated-telegram-proven",
+  "RepeatedTruthRefresh": "no-repeated-truth-refresh-proven",
+  "ExactBlocker": "No first cycle proven yet — cannot prove repeatability",
+  "Constraints": []
+}

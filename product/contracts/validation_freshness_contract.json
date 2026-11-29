@@ -1,0 +1,10 @@
+{
+  "description": "Validation Freshness Contract — asserts that the validation_summary.json is recent and that all cases passed. A stale validation surface means the service loop stopped cycling or validation was never re-run after a machine change. This contract becomes FULLY_MAXED only when the surface is both fresh and green.",
+  "freshness_law": "validation truth must be authored continuously by the live service loop — stale validation cannot prove the current machine body is lawful",
+  "allowed_classifications": [
+    "VALIDATION_FRESHNESS_FULLY_MAXED",
+    "VALIDATION_FRESHNESS_MAXED_WITH_CONSTRAINTS",
+    "VALIDATION_FRESHNESS_STRONGER",
+    "VALIDATION_FRESHNESS_BLOCKED_BY_ONE_EXACT_OWNER"
+  ]
+}

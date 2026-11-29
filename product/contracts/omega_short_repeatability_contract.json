@@ -1,0 +1,10 @@
+{
+  "Classification": "SHORT_REPEATABILITY_STRONGER",
+  "SecondCycleAttempted": "second-cycle-blocked-no-credentials",
+  "RepeatedRouteCorrectness": "routing-absent",
+  "RepeatedExchangeCorrectness": "exchange-credentials-absent",
+  "RepeatedTelegramCorrectness": "telegram-absent",
+  "RepeatedTruthRefresh": "truth-rebuild-repeatable-via-operator-exe",
+  "ExactBlocker": "No first cycle completed — short repeatability cannot be proven",
+  "Constraints": []
+}

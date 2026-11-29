@@ -1,0 +1,11 @@
+{
+  "Classification": "FOREVER_LAW_MAXED_WITH_CONSTRAINTS",
+  "StaleRegressions": [],
+  "StaleRejected": true,
+  "StaleServiceRejected": true,
+  "StaleExternalReadinessRejected": true,
+  "StaleNextActionRejected": true,
+  "StaleSummaryRejected": true,
+  "Verdict": "FOREVER_LAW_ACTIVE_EXTERNALS_PENDING",
+  "Constraints": []
+}

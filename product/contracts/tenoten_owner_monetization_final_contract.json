@@ -1,0 +1,12 @@
+{
+  "Classification": "EXTERNAL_MONETIZATION_STRONGER",
+  "ExactOwner": "current-exact-owner",
+  "MonetizationMode": "structural-only",
+  "ExternalVsStructuralClassification": "structural-no-external-execution",
+  "ExternalPnlTruth": "no-external-pnl-no-execution",
+  "DamageState": "no-damage-no-execution",
+  "RecoveryLaw": "no-recovery-needed-no-execution",
+  "OwnerExecutionVerdict": "owner-execution-blocked-no-credentials",
+  "ExactBlocker": "No real exchange execution — owner monetization is structural only",
+  "Constraints": []
+}

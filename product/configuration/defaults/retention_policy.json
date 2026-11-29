@@ -1,0 +1,5 @@
+{
+  "MaxLogFilesPerChannel": 3,
+  "MaxProofFiles": 16,
+  "MaxReportFiles": 8
+}

@@ -1,0 +1,12 @@
+{
+  "Classification": "TELEGRAM_ANALYTICS_STRONGER",
+  "StartupTelemetryResult": "send-blocked-no-bot-file",
+  "ExecutionTelemetryResult": "no-execution-telemetry-captured",
+  "SummaryTelemetryResult": "no-summary-telemetry-captured",
+  "OwnerAnalyticsResult": "owner-analytics-not-delivered",
+  "PortfolioAnalyticsResult": "portfolio-analytics-not-delivered",
+  "ReadabilitySpamVerdict": "not-applicable-no-delivery",
+  "TelegramAnalyticsVerdict": "blocked-no-bot-file",
+  "ExactBlocker": "No Telegram bot file present — analytics cannot be delivered",
+  "Constraints": []
+}

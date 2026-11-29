@@ -1,0 +1,12 @@
+{
+  "Classification": "INTERNAL_MACHINE_STRONG_BUT_EXTERNALS_NOT_READY",
+  "BinanceVerdict": "BINANCE_TESTNET_STRONGER",
+  "TelegramVerdict": "TELEGRAM_REALITY_STRONGER",
+  "RepeatabilityVerdict": "SHORT_REPEATABILITY_STRONGER",
+  "ExecutionQualityVerdict": "EXECUTION_QUALITY_STRONGER",
+  "LawfulState": "INTERNAL_MACHINE_STRONG_BUT_EXTERNALS_NOT_READY",
+  "NextAction": "EXECUTE_ONE_EXACT_TESTNET_WAVE",
+  "ExactBlocker": "Real Binance and Telegram testnet execution not yet performed — machine remains internally strong but externals not ready",
+  "Verdict": "INTERNAL_MACHINE_STRONG_BUT_EXTERNALS_NOT_READY",
+  "Constraints": [ "No real Binance testnet execution confirmed", "No real Telegram delivery confirmed" ]
+}

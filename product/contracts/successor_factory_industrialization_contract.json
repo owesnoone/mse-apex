@@ -1,0 +1,16 @@
+{
+  "required_outputs": [
+    "active_successor_buffer",
+    "family_budget",
+    "novelty_quota",
+    "successor_cadence",
+    "behind_owner_generation",
+    "successor_promotion_law",
+    "successor_kill_law"
+  ],
+  "forbidden_states": [
+    "decorative successor",
+    "owner-halting queue",
+    "clone comfort"
+  ]
+}

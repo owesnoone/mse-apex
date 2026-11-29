@@ -1,0 +1,111 @@
+name: APEX read-only source checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'product/source/**'
+      - 'product/tests/**'
+      - 'product/workspace/**'
+      - 'product/research/**'
+      - 'product/docs/**'
+      - 'README.md'
+      - 'product/tools/**'
+      - 'product/configuration/**'
+      - 'product/contracts/**'
+      - 'secrets/**'
+      - '.gitignore'
+      - '*.ps1'
+      - 'ops/**'
+      - '.github/workflows/source-static.yml'
+  pull_request:
+    paths:
+      - 'product/source/**'
+      - 'product/tests/**'
+      - 'product/workspace/**'
+      - 'product/research/**'
+      - 'product/docs/**'
+      - 'README.md'
+      - 'product/tools/**'
+      - 'product/configuration/**'
+      - 'product/contracts/**'
+      - 'secrets/**'
+      - '.gitignore'
+      - '*.ps1'
+      - 'ops/**'
+      - '.github/workflows/source-static.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static-source:
+    name: Syntax and local reference integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout without persistent Git credentials
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Keep generated account snapshots out of Git
+        shell: bash
+        run: |
+          snapshot=product/source/applications/TelegramMiniApp/telegram_snapshot.json
+          if [[ -n "$(git ls-files -- "$snapshot")" ]]; then
+            echo "Generated Mini App snapshot is tracked."
+            exit 1
+          fi
+      - name: Verify the committed vault examples are placeholders
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import subprocess
+
+          output = subprocess.check_output(["git", "ls-files", "-z", "--", "secrets"])
+          credential_fields = {
+              "apiKey", "apiSecret", "botToken", "chatId", "firebase_token",
+              "project_id", "private_key_id", "private_key", "client_id",
+          }
+          for raw_path in filter(None, output.split(b"\0")):
+              file = Path(raw_path.decode("utf-8"))
+              if subprocess.run(["git", "check-ignore", "--quiet", "--no-index", "--", str(file)]).returncode != 1:
+                  raise SystemExit(f"Vault file is outside the Git allowlist: {file}")
+              if file.name.endswith(".json.example"):
+                  fields = json.loads(file.read_text(encoding="utf-8"))
+                  for key in credential_fields.intersection(fields):
+                      if not isinstance(fields[key], str) or not fields[key].startswith("REPLACE_WITH_"):
+                          raise SystemExit(f"{file}: {key} must contain a placeholder")
+                  if "client_email" in fields and not fields["client_email"].endswith("@example.invalid"):
+                      raise SystemExit(f"{file}: client_email must use example.invalid")
+          if Path("secrets/backup_key.txt.example").read_text(encoding="utf-8").strip() != "REPLACE_WITH_LOCAL_BACKUP_KEY":
+              raise SystemExit("Backup key example must contain the placeholder")
+          PY
+      - name: Parse source without execution
+        run: python3 product/tools/verify/verify_static_sources.py
+      - name: Check offline trade-review calculations
+        run: python3 -m unittest discover -s product/tests/TradeReview
+      - name: Parse tracked PowerShell scripts without invoking them
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $scripts = @(git ls-files -- '*.ps1')
+          if ($LASTEXITCODE -ne 0 -or $scripts.Count -eq 0) { throw 'No tracked PowerShell scripts found.' }
+          $failed = @()
+          foreach ($script in $scripts) {
+            $tokens = $null
+            $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile(
+              (Join-Path $PWD.Path $script), [ref]$tokens, [ref]$errors)
+            if ($errors) {
+              $failed += $script
+              foreach ($error in $errors) {
+                Write-Output "$($script):$($error.Extent.StartLineNumber): $($error.Message)"
+              }
+            }
+          }
+          Write-Output "PowerShell syntax: $($scripts.Count - $failed.Count) passed, $($failed.Count) failed."
+          if ($failed) { exit 1 }

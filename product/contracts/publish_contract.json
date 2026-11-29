@@ -1,0 +1,16 @@
+{
+  "publish_root": "C:/APEX/product/publish/current",
+  "required_files": [
+    "APEX.exe",
+    "operator.exe",
+    "APEX.root_hint.txt",
+    "APEX.exe.sha256",
+    "operator.exe.sha256"
+  ],
+  "forbidden_tokens": [
+    "runtime",
+    "proof",
+    "report",
+    "tmp"
+  ]
+}

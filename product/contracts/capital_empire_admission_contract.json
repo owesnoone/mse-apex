@@ -1,0 +1,14 @@
+{
+  "required_outputs": [
+    "single_owner_exploitation_lawful",
+    "second_owner_admission_lawful",
+    "multi_edge_still_ambiguity",
+    "empire_readiness_state",
+    "owner_concentration"
+  ],
+  "minimum_admitted_edges": 2,
+  "forbidden_states": [
+    "proxy capital",
+    "ambiguity-backed multi-edge"
+  ]
+}

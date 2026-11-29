@@ -1,0 +1,19 @@
+{
+  "name": "next_action_unity_contract",
+  "description": "Next-action unity finality — guarantees one exact authoritative next action with zero drift across machine, capital, external, money, audit, and user-facing surfaces.",
+  "classifications": [
+    "NEXT_ACTION_UNITY_FULLY_MAXED",
+    "NEXT_ACTION_UNITY_MAXED_WITH_CONSTRAINTS",
+    "NEXT_ACTION_UNITY_STRONGER",
+    "NEXT_ACTION_UNITY_BLOCKED_BY_ONE_EXACT_OWNER"
+  ],
+  "surfaces": [
+    "machine-next-action",
+    "capital-next-action",
+    "external-next-action",
+    "money-next-action",
+    "audit-next-action",
+    "user-facing-next-action",
+    "authoritative-next-action"
+  ]
+}

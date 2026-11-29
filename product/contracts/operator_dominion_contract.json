@@ -1,0 +1,15 @@
+{
+  "description": "Operator Dominion Contract — asserts that the operator command inventory is complete, all commands have runtime surface mappings, and proof coverage is sufficient. FULLY_MAXED means no folklore gaps exist and every command is provable.",
+  "dominion_law": "operator dominion requires every command to be present, mapped to runtime surfaces, and backed by proof — a command without proof is folklore",
+  "agreement_surfaces": [
+    "all operator commands are present with no folklore gaps",
+    "all operator commands have runtime surface mappings",
+    "operator commands have proof surface coverage"
+  ],
+  "allowed_classifications": [
+    "OPERATOR_DOMINION_FULLY_MAXED",
+    "OPERATOR_DOMINION_MAXED_WITH_CONSTRAINTS",
+    "OPERATOR_DOMINION_STRONGER",
+    "OPERATOR_DOMINION_BLOCKED_BY_ONE_EXACT_OWNER"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "owner_monetization_reality_contract",
+  "description": "Owner monetization reality finality — exact truth about owner identity, monetization state, external tradability, throttle/exploit/hold/deny law, damage containment, and exchange execution readiness.",
+  "classifications": [
+    "OWNER_MONETIZATION_REALITY_FULLY_MAXED",
+    "OWNER_MONETIZATION_REALITY_MAXED_WITH_CONSTRAINTS",
+    "OWNER_MONETIZATION_REALITY_STRONGER",
+    "OWNER_MONETIZATION_REALITY_BLOCKED_BY_ONE_EXACT_OWNER"
+  ],
+  "surfaces": [
+    "exact-owner",
+    "monetization-state",
+    "external-tradability",
+    "throttle-law",
+    "damage-containment",
+    "pacing-law",
+    "exchange-execution-readiness"
+  ]
+}

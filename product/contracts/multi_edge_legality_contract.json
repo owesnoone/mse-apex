@@ -1,0 +1,14 @@
+{
+  "required_requirements": [
+    "exact_edges",
+    "admission_requirement",
+    "capital_relevance_requirement",
+    "concentration_law",
+    "diversification_law"
+  ],
+  "forbidden_states": [
+    "ambiguous second edge",
+    "capital-irrelevant edge",
+    "concentration breach"
+  ]
+}

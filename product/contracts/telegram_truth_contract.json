@@ -1,0 +1,15 @@
+{
+  "description": "Telegram Truth Contract — asserts that the machine's published telegram surfaces (machine_verdict.json, next_action.json, MACHINE_STATUS.md) are all present, fresh, non-empty, and mutually coherent. FULLY_MAXED means every telegram surface is current and the wording is exact.",
+  "telegram_law": "telegram truth is not real unless the machine verdict, next action, and summary export all agree and are fresh",
+  "agreement_surfaces": [
+    "machine verdict is present and non-empty",
+    "next action is present and non-empty",
+    "MACHINE_STATUS.md export is fresh"
+  ],
+  "allowed_classifications": [
+    "TELEGRAM_TRUTH_FULLY_MAXED",
+    "TELEGRAM_TRUTH_MAXED_WITH_CONSTRAINTS",
+    "TELEGRAM_TRUTH_STRONGER",
+    "TELEGRAM_TRUTH_BLOCKED_BY_ONE_EXACT_OWNER"
+  ]
+}

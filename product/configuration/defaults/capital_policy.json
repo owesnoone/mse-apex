@@ -1,0 +1,7 @@
+{
+  "MinimumReadinessScore": 0.65,
+  "MinimumEmpireReadinessScore": 0.58,
+  "MinimumAdmittedEdgeCount": 2,
+  "MaximumOwnerConcentration": 0.6,
+  "BlockProxyProfit": true
+}

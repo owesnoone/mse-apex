@@ -1,0 +1,15 @@
+{
+  "description": "Forever Audit Contract — asserts that the machine's audit cadence is law-governed, the service loop is active, and audit outputs (disk audit, capability inventory, validation freshness) are all confirmed. FULLY_MAXED means the audit cycle is perpetual and self-sustaining.",
+  "audit_law": "forever audit requires an active service loop, a configured TruthRefreshSeconds, and confirmed audit outputs — a machine without perpetual audit is not self-governing",
+  "agreement_surfaces": [
+    "service loop is active with running services",
+    "TruthRefreshSeconds is configured",
+    "disk audit and capability inventory are both present"
+  ],
+  "allowed_classifications": [
+    "FOREVER_AUDIT_FULLY_MAXED",
+    "FOREVER_AUDIT_MAXED_WITH_CONSTRAINTS",
+    "FOREVER_AUDIT_STRONGER",
+    "FOREVER_AUDIT_BLOCKED_BY_ONE_EXACT_OWNER"
+  ]
+}

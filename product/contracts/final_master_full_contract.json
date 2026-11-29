@@ -1,0 +1,22 @@
+{
+  "Classification": "FINAL_MASTER_STRONGER",
+  "Phase0Result": null,
+  "Phase1Result": null,
+  "Phase2Result": null,
+  "Phase3Result": null,
+  "Phase4Result": null,
+  "Phase5Result": null,
+  "Phase6Result": null,
+  "Phase7Result": null,
+  "Phase8Result": null,
+  "Phase9Result": null,
+  "Phase10Result": null,
+  "Phase11Result": null,
+  "Phase12Result": null,
+  "FullyMaxedCount": 0,
+  "TotalPhases": 13,
+  "LawfulState": "none",
+  "NextAction": "none",
+  "Verdict": "INTERNAL_MACHINE_STRONG_BUT_EXTERNALS_NOT_READY",
+  "Constraints": []
+}

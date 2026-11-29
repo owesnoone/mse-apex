@@ -1,0 +1,414 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+    background-color: #0b0e11;
+    color: #eaedd1;
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.app-container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Header */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+}
+
+.header-brand {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+}
+
+.brand-sub {
+    font-size: 11px;
+    color: #848e9c;
+    font-weight: 500;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(14, 203, 129, 0.1);
+    border: 1px solid rgba(14, 203, 129, 0.2);
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+.pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.pulse.green {
+    background-color: #0ecb81;
+    box-shadow: 0 0 10px #0ecb81;
+}
+
+.status-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #0ecb81;
+}
+
+/* Timeframe Selector */
+.timeframe-selector {
+    display: flex;
+    background: #1e2329;
+    padding: 4px;
+    border-radius: 12px;
+    gap: 4px;
+}
+
+.tf-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #848e9c;
+    padding: 8px 0;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tf-btn.active {
+    background: #2b313a;
+    color: #f0b90b;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+/* Hero Card */
+.hero-card {
+    background: linear-gradient(135deg, #1e2329 0%, #181a20 100%);
+    border: 1px solid #2b313a;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+
+.hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hero-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #848e9c;
+    letter-spacing: 0.8px;
+}
+
+.hero-badge {
+    font-size: 10px;
+    font-weight: 700;
+    color: #f0b90b;
+    background: rgba(240, 185, 11, 0.15);
+    padding: 3px 8px;
+    border-radius: 6px;
+}
+
+.hero-value {
+    font-size: 32px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+}
+
+.hero-stats-row {
+    display: flex;
+    gap: 12px;
+    padding-top: 8px;
+    border-top: 1px solid #2b313a;
+}
+
+.stat-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.stat-label {
+    font-size: 11px;
+    color: #848e9c;
+}
+
+.stat-val {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.stat-val.positive {
+    color: #0ecb81;
+}
+
+/* Summary Grid */
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.summary-tile {
+    background: #181a20;
+    border: 1px solid #2b313a;
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.tile-label {
+    font-size: 11px;
+    color: #848e9c;
+    font-weight: 500;
+}
+
+.tile-val {
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* Positions List */
+.positions-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.section-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.pos-count-tag {
+    font-size: 11px;
+    font-weight: 600;
+    color: #0ecb81;
+    background: rgba(14, 203, 129, 0.1);
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
+.positions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.pos-card {
+    background: #181a20;
+    border: 1px solid #2b313a;
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pos-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.pos-symbol {
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pos-side {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 4px;
+}
+
+.pos-side.long {
+    background: rgba(14, 203, 129, 0.2);
+    color: #0ecb81;
+}
+
+.pos-side.short {
+    background: rgba(246, 70, 93, 0.2);
+    color: #f6465d;
+}
+
+.pos-detail {
+    font-size: 11px;
+    color: #848e9c;
+}
+
+.pos-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+.pos-notional {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.pos-carry {
+    font-size: 11px;
+    font-weight: 600;
+    color: #f0b90b;
+}
+
+/* Cash-and-Carry Satellite Card */
+.satellite-card {
+    background: #181a20;
+    border: 1px solid #2b313a;
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.satellite-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.satellite-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #14171a;
+    border: 1px solid #2b313a;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+.satellite-symbol {
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.satellite-premium {
+    font-weight: 600;
+    color: #0ecb81;
+}
+
+/* Backtest Reference Card */
+.backtest-card {
+    background: #181a20;
+    border: 1px solid #2b313a;
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.backtest-disclaimer {
+    font-size: 10px;
+    color: #848e9c;
+    line-height: 1.4;
+}
+
+/* Risk Card */
+.risk-card {
+    background: #181a20;
+    border: 1px solid #2b313a;
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.risk-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.risk-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.risk-label {
+    font-size: 11px;
+    color: #848e9c;
+}
+
+.risk-val {
+    font-size: 12px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* Footer */
+.action-footer {
+    background: #14171a;
+    border-top: 1px solid #2b313a;
+    padding: 12px 14px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.action-label {
+    font-size: 10px;
+    color: #848e9c;
+    text-transform: uppercase;
+}
+
+.action-value {
+    font-size: 11px;
+    font-weight: 600;
+    color: #0ecb81;
+}

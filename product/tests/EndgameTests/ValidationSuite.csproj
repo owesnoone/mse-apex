@@ -1,0 +1,71 @@
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{8E5E1BFD-34F1-4EB9-A355-3F44BEA2D915}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>ValidationSuite</RootNamespace>
+    <AssemblyName>ValidationSuite</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <Optimize>false</Optimize>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\source\contracts\Apex.Contracts.csproj">
+      <Project>{4D5D3C17-6E9A-4A4D-8E11-6CBAF3B7D3A1}</Project>
+      <Name>Apex.Contracts</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\source\platform\Apex.Platform.csproj">
+      <Project>{C2A91CE6-78BC-49A3-AC95-F5A30FA2A807}</Project>
+      <Name>Apex.Platform</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\source\domains\Apex.Domains.csproj">
+      <Project>{DB809DD7-3F74-4CA7-BE14-5FD9755F3A0C}</Project>
+      <Name>Apex.Domains</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\source\applications\ServiceHost\ServiceHost.csproj">
+      <Project>{0C5D0F8E-A518-4E24-8D4A-99DD9EF5BCE0}</Project>
+      <Name>ServiceHost</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\source\applications\Doctor\Doctor.csproj">
+      <Project>{4C0B9830-4BEE-4673-87F8-15B68573D4FB}</Project>
+      <Name>Doctor</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\source\applications\Maintenance\Maintenance.csproj">
+      <Project>{C4EEC5AD-25CC-4C9C-A41E-D32721D2C4FA}</Project>
+      <Name>Maintenance</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\source\applications\AuditConsole\AuditConsole.csproj">
+      <Project>{9FBF3B80-0F57-49AA-AB63-26ACDC73C929}</Project>
+      <Name>AuditConsole</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\source\applications\Operator\Operator.csproj">
+      <Project>{847ED07B-B930-41D9-9EDC-6347F0F8B2A7}</Project>
+      <Name>operator</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="**\*.cs" Exclude="bin\**\*;obj\**\*" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

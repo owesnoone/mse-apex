@@ -1,0 +1,15 @@
+{
+  "required_rules": [
+    "weak_branch_death",
+    "stale_predator_death",
+    "loser_lineage_penalty",
+    "regeneration_denial",
+    "queue_purge",
+    "owner_demotion"
+  ],
+  "forbidden_states": [
+    "zombie branch survival",
+    "family nostalgia",
+    "queue inflation"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "description": "Anti-Regression Contract — asserts that no previously-maxed convergence pack has regressed. Probes source/publish parity, live binary parity, service-authored capital, stale-overwrite death, and live money-printer finality. FULLY_MAXED means no regressions detected and the finality-seal holds.",
+  "regression_law": "anti-regression requires all tracked packs to hold at or above their previous classification — any regression is a systemic failure",
+  "agreement_surfaces": [
+    "no convergence regressions detected across all tracked packs",
+    "finality-seal is at FULLY_MAXED or MAXED_WITH_CONSTRAINTS",
+    "live money-printer verdict holds FINAL"
+  ],
+  "allowed_classifications": [
+    "ANTI_REGRESSION_FULLY_MAXED",
+    "ANTI_REGRESSION_MAXED_WITH_CONSTRAINTS",
+    "ANTI_REGRESSION_STRONGER",
+    "ANTI_REGRESSION_BLOCKED_BY_ONE_EXACT_OWNER"
+  ]
+}

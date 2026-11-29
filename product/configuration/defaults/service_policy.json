@@ -1,0 +1,5 @@
+{
+  "ProductionServiceName": "APEX-PROD",
+  "LiveServiceName": "APEX-LIVE",
+  "WindowsServiceEnabled": true
+}

@@ -1,0 +1,10 @@
+{
+  "Classification": "BINANCE_TESTNET_STRONGER",
+  "CredentialStatus": "credentials-absent",
+  "RequestAttempted": "request-blocked-no-credentials",
+  "ResponseCapture": "no-live-response-captured",
+  "ExecutionVerdict": "blocked-no-credentials",
+  "FillNoFillClassification": "no-execution-attempted",
+  "ExactBlocker": "No Binance testnet credentials present — execution cannot proceed",
+  "Constraints": []
+}

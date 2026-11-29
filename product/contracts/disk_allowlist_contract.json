@@ -1,0 +1,11 @@
+{
+  "canonical_root": "C:/APEX",
+  "allowed_roots": [
+    "C:/APEX",
+    "C:/APEX/product",
+    "C:/APEX/runtime",
+    "C:/APEX/secrets",
+    "C:/APEX/archives"
+  ],
+  "fatal_on_external_root": true
+}

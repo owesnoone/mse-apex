@@ -1,0 +1,12 @@
+{
+  "Classification": "EXTERNAL_MONETIZATION_STRONGER",
+  "ExactOwner": "none",
+  "MonetizationMode": "structural-only",
+  "ExternalVsStructural": "structural",
+  "FillNoFillState": "no-execution-attempted",
+  "PacingState": "not-active",
+  "DamageState": "none",
+  "ExecutionVerdict": "EXTERNAL_MONETIZATION_STRONGER",
+  "ExactBlocker": "No external route active — owner execution not yet classified under real path",
+  "Constraints": []
+}

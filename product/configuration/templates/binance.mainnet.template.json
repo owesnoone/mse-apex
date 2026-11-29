@@ -1,0 +1,7 @@
+{
+  "apiKey": "REPLACE_WITH_BINANCE_MAINNET_API_KEY",
+  "apiSecret": "REPLACE_WITH_BINANCE_MAINNET_API_SECRET",
+  "baseUrl": "https://api.binance.com",
+  "recvWindow": 5000,
+  "dryRun": false
+}

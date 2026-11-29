@@ -1,0 +1,16 @@
+{
+  "name": "telegram_readiness_final_contract",
+  "description": "Telegram external readiness finality — exact truth about bot token, chat id, send-enable law, and connectivity proof.",
+  "classifications": [
+    "TELEGRAM_READINESS_FULLY_MAXED",
+    "TELEGRAM_READINESS_MAXED_WITH_CONSTRAINTS",
+    "TELEGRAM_READINESS_STRONGER",
+    "TELEGRAM_READINESS_BLOCKED_BY_ONE_EXACT_OWNER"
+  ],
+  "surfaces": [
+    "token-status",
+    "chat-id-status",
+    "send-law",
+    "readiness-verdict"
+  ]
+}

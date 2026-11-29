@@ -1,0 +1,18 @@
+{
+  "required_outputs": [
+    "current_capital_class",
+    "escalated_capital_class",
+    "exploit_hold_deny_law",
+    "second_owner_status",
+    "multi_edge_status",
+    "capital_state_transition",
+    "next_strategic_lane",
+    "final_capital_verdict"
+  ],
+  "allowed_classifications": [
+    "CAPITAL_ASCENSION_FULLY_MAXED",
+    "CAPITAL_ASCENSION_MAXED_WITH_CONSTRAINTS",
+    "CAPITAL_ASCENSION_STRONGER",
+    "CAPITAL_ASCENSION_BLOCKED_BY_ONE_EXACT_OWNER"
+  ]
+}

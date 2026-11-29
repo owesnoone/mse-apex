@@ -1,0 +1,10 @@
+{
+  "description": "Hard Single-Owner Forever Contract — asserts that the HARD_SINGLE_OWNER_TRUTH law is permanently sealed on the machine. The permanent_single_owner_law_contract.json must be published on the live proof surface, the permanent verdict must be HARD_SINGLE_OWNER_TRUTH, and the strategic capital class must be at or above the HARD_SINGLE_OWNER_TRUTH threshold. This contract cannot regress once sealed.",
+  "hard_single_owner_law": "one and only one exact owner may exploit capital at any time — no fake empire, no zero-owner gap, no multi-owner drift once the hard single-owner law is sealed",
+  "allowed_classifications": [
+    "HARD_SINGLE_OWNER_FOREVER_FULLY_MAXED",
+    "HARD_SINGLE_OWNER_FOREVER_MAXED_WITH_CONSTRAINTS",
+    "HARD_SINGLE_OWNER_FOREVER_STRONGER",
+    "HARD_SINGLE_OWNER_FOREVER_BLOCKED_BY_ONE_EXACT_OWNER"
+  ]
+}

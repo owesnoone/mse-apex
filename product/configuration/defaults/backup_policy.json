@@ -1,0 +1,7 @@
+{
+  "LocalTarget": "D:\\APEX_Backups",
+  "RemoteTarget": "",
+  "EncryptRemote": false,
+  "KeepCount": 3,
+  "_comment": "LOCAL-ONLY 2026-07-23 (operator): RemoteTarget emptied so Backup-APEX.ps1 does NOT copy to the cloud itself. The operator configured external cloud sync to sync the local D:\\APEX_Backups folder to the cloud, so cloud replication happens automatically outside the script. An empty RemoteTarget makes the script skip the remote step (see Backup-APEX.ps1: 'if (-not IsNullOrEmpty($remotePath))'). Files stay plain .zip (unencrypted) so external backup syncs usable archives."
+}

@@ -1,0 +1,19 @@
+{
+  "description": "Total System Contract — the master wrapper that combines all 7 total-system-dominion phase packs into one canonical system verdict. ALL 7 phases must be FULLY_MAXED before this contract classifies as TOTAL_SYSTEM_FULLY_MAXED. This is the highest-order permanent machine verdict: telegram truth sealed, user-facing coherence sealed, proof supremacy sealed, forever audit sealed, anti-regression sealed, operator dominion sealed, and long-run self-rule sealed.",
+  "phases": [
+    "Phase 1: TELEGRAM_TRUTH — all published telegram surfaces are fresh and exact",
+    "Phase 2: USER_FACING_COHERENCE — all user-facing reports agree with internal state",
+    "Phase 3: PROOF_SUPREMACY — all core proof files are present and fresh",
+    "Phase 4: FOREVER_AUDIT — audit cadence is law-governed and perpetual",
+    "Phase 5: ANTI_REGRESSION — no convergence regression from any sealed state",
+    "Phase 6: OPERATOR_DOMINION — all commands are complete, mapped, and provable",
+    "Phase 7: LONG_RUN_SELF_RULE — machine is self-governing indefinitely"
+  ],
+  "seal_law": "the total-system seal cannot be granted unless all 7 phases are FULLY_MAXED — a partial seal is not dominion",
+  "allowed_classifications": [
+    "TOTAL_SYSTEM_FULLY_MAXED",
+    "TOTAL_SYSTEM_MAXED_WITH_CONSTRAINTS",
+    "TOTAL_SYSTEM_STRONGER",
+    "TOTAL_SYSTEM_BLOCKED_BY_ONE_EXACT_OWNER"
+  ]
+}

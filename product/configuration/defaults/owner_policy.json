@@ -1,0 +1,8 @@
+{
+    "MinimumExpectancy":  0.06,
+    "MinimumConfidence":  0.68,
+    "MaximumFragility":  0.45,
+    "MinimumDominanceMargin":  0.01,
+    "MinimumBreadthScore":  0.52,
+    "MinimumCapitalRelevance":  0.55
+}

@@ -1,0 +1,15 @@
+{
+  "description": "User-Facing Coherence Contract — asserts that all user-facing runtime reports (current_rebuild_audit.md, current_acceptance.md, current_domination.md) are present and internally coherent. FULLY_MAXED means all reports exist, the strategic verdict is published, and the live money-printer verdict agrees with validation truth.",
+  "coherence_law": "user-facing coherence is not real unless all visible reports agree with the machine's internal state",
+  "agreement_surfaces": [
+    "rebuild audit and acceptance reports are both present",
+    "domination report and strategic verdict are coherent",
+    "live money-printer verdict and validation truth agree"
+  ],
+  "allowed_classifications": [
+    "USER_FACING_COHERENCE_FULLY_MAXED",
+    "USER_FACING_COHERENCE_MAXED_WITH_CONSTRAINTS",
+    "USER_FACING_COHERENCE_STRONGER",
+    "USER_FACING_COHERENCE_BLOCKED_BY_ONE_EXACT_OWNER"
+  ]
+}

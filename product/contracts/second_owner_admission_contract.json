@@ -1,0 +1,28 @@
+{
+  "required_outputs": [
+    "final_second_owner_result",
+    "candidates",
+    "candidate_id",
+    "decision",
+    "admitted_second_owner_id",
+    "admitted_candidates",
+    "kept_candidates",
+    "killed_candidates",
+    "threshold_map",
+    "reason_map",
+    "blocking_reasons",
+    "concentration_impact",
+    "diversification_gain",
+    "successor_to_owner_upgrade_law"
+  ],
+  "allowed_decisions": [
+    "keep",
+    "deny",
+    "admit"
+  ],
+  "allowed_candidate_verdicts": [
+    "keep",
+    "kill",
+    "admit"
+  ]
+}

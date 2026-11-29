@@ -1,0 +1,12 @@
+{
+  "title": "APEX control policy schema",
+  "type": "object",
+  "required": ["service_policy", "runtime_policy", "discovery_policy", "owner_policy", "capital_policy"],
+  "properties": {
+    "service_policy": { "type": "object" },
+    "runtime_policy": { "type": "object" },
+    "discovery_policy": { "type": "object" },
+    "owner_policy": { "type": "object" },
+    "capital_policy": { "type": "object" }
+  }
+}

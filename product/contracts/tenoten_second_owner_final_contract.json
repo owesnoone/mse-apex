@@ -1,0 +1,13 @@
+{
+  "Classification": "SECOND_OWNER_STRONGER",
+  "Shortlist": [],
+  "AdmitDenyDecision": "deny-no-qualified-second-owner-shortlist",
+  "ExactnessThresholdResult": "threshold-not-evaluated-no-shortlist",
+  "ExecutionRealismResult": "execution-realism-not-evaluated",
+  "CapitalUsefulnessResult": "capital-usefulness-not-evaluated",
+  "FragilityLawResult": "fragility-law-not-evaluated",
+  "OverlapLawResult": "overlap-law-not-evaluated",
+  "SecondOwnerVerdict": "HARD_SINGLE_OWNER_TRUTH",
+  "ExactBlocker": "No lawful second-owner shortlist exists — hard single-owner law remains active",
+  "Constraints": [ "Second-owner requires real testnet execution to evaluate candidates" ]
+}

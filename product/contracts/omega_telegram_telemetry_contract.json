@@ -1,0 +1,9 @@
+{
+  "Classification": "TELEGRAM_REALITY_STRONGER",
+  "StartupSendResult": "send-blocked-no-bot-file",
+  "ExecutionSendResult": "no-execution-send-captured",
+  "SummarySendResult": "no-summary-send-captured",
+  "DeliveryVerdict": "blocked-no-bot-file",
+  "ExactBlocker": "No Telegram bot file present — telemetry cannot be delivered",
+  "Constraints": []
+}

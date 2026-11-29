@@ -1,0 +1,9 @@
+{
+  "Classification": "TELEGRAM_REALITY_STRONGER",
+  "StartupSendResult": "no-startup-send-attempted",
+  "ExecutionSendResult": "no-execution-send-attempted",
+  "SummarySendResult": "no-summary-send-attempted",
+  "DeliveryVerdict": "TELEGRAM_REALITY_STRONGER",
+  "ExactBlocker": "Telegram bot credentials absent — no telemetry loop attempted",
+  "Constraints": []
+}

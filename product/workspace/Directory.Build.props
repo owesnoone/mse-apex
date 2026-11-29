@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <!-- Enforce C# 5 language level (APEX hard law — no ?., no $"...", no out var) -->
+    <LangVersion>5</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <!-- Suppress: XML doc warnings, obsolete usage warnings -->
+    <NoWarn>CS1591;CS0618</NoWarn>
+  </PropertyGroup>
+</Project>

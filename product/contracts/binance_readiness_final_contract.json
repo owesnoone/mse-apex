@@ -1,0 +1,17 @@
+{
+  "name": "binance_readiness_final_contract",
+  "description": "Binance external readiness finality — exact truth about testnet/mainnet secret presence, routing binding, schema validity, and execution eligibility.",
+  "classifications": [
+    "BINANCE_READINESS_FULLY_MAXED",
+    "BINANCE_READINESS_MAXED_WITH_CONSTRAINTS",
+    "BINANCE_READINESS_STRONGER",
+    "BINANCE_READINESS_BLOCKED_BY_ONE_EXACT_OWNER"
+  ],
+  "surfaces": [
+    "testnet-status",
+    "mainnet-status",
+    "routing-status",
+    "schema-validity",
+    "readiness-verdict"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "required_outputs": [
+    "permanent_single_owner_verdict",
+    "current_owner_id",
+    "current_owner_symbol",
+    "exact_owner_stability_law",
+    "not_failure_law",
+    "fake_empire_rejection_law",
+    "successor_pressure_compatibility",
+    "predatory_continuity",
+    "why_exact"
+  ],
+  "allowed_classifications": [
+    "HARD_SINGLE_OWNER_FULLY_MAXED",
+    "HARD_SINGLE_OWNER_MAXED_WITH_CONSTRAINTS",
+    "HARD_SINGLE_OWNER_STRONGER",
+    "HARD_SINGLE_OWNER_BLOCKED_BY_ONE_EXACT_OWNER"
+  ],
+  "allowed_verdicts": [
+    "PERMANENT_HARD_SINGLE_OWNER_LAW",
+    "SINGLE_OWNER_NOT_FINAL_YET",
+    "SINGLE_OWNER_SUPERSEDED_BY_LAWFUL_STRONGER_CLASS",
+    "BLOCKED_ON_ONE_EXACT_OWNER"
+  ]
+}

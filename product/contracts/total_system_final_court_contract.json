@@ -1,0 +1,22 @@
+{
+  "name": "total_system_final_court_contract",
+  "description": "Total-system final court — one end-to-end verdict covering internal truth, external truth, deployment truth, secret truth, money truth, user-facing truth, and residual gap map.",
+  "classifications": [
+    "TOTAL_SYSTEM_FULLY_MAXED",
+    "TOTAL_SYSTEM_MAXED_WITH_CONSTRAINTS",
+    "INTERNAL_MACHINE_STRONG_BUT_EXTERNALS_NOT_READY",
+    "TOTAL_SYSTEM_BLOCKED_BY_ONE_EXACT_OWNER"
+  ],
+  "surfaces": [
+    "internal-truth",
+    "external-truth",
+    "deployment-truth",
+    "secret-truth",
+    "money-truth",
+    "user-facing-truth",
+    "residual-gap-map",
+    "lawful-state",
+    "next-action",
+    "machine-verdict"
+  ]
+}

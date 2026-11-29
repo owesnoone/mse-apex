@@ -1,0 +1,31 @@
+{
+  "classification_states": [
+    "POST_DELETION_TRUST_FULLY_MAXED",
+    "POST_DELETION_TRUST_MAXED_WITH_CONSTRAINTS",
+    "POST_DELETION_TRUST_STRONGER",
+    "POST_DELETION_TRUST_BLOCKED_BY_ONE_EXACT_OWNER"
+  ],
+  "allowed_states": [
+    "REBUILT_MACHINE_TRUSTED",
+    "REBUILT_MACHINE_TRUSTED_WITH_CONSTRAINTS",
+    "REBUILT_MACHINE_STRONG_BUT_NOT_FULLY_AUDITED",
+    "BLOCKED_ON_ONE_EXACT_OWNER"
+  ],
+  "allowed_next_actions": [
+    "EXECUTE_ONE_EXACT_OWNER_SURFACE_MONEY_WAVE",
+    "EXECUTE_ONE_EXACT_REBUILD_CLOSURE_WAVE",
+    "EXECUTE_ONE_EXACT_SUCCESSOR_FACTORY_WAVE",
+    "HOLD_FOR_ONE_EXACT_OWNER"
+  ],
+  "required_fields": [
+    "TrustLevel",
+    "Summary",
+    "CurrentLawfulState",
+    "NextAction",
+    "Verdict",
+    "UnresolvedOmissions",
+    "ExactBlockers",
+    "AuditedLayers",
+    "TrustworthyEnoughToStopAuditing"
+  ]
+}

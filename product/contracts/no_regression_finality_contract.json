@@ -1,0 +1,17 @@
+{
+  "description": "No-Regression Finality Contract — asserts that all prior convergence packs retain their FULLY_MAXED classification and that no regression has occurred since finality was first established. A single regression in any prior pack causes this contract to classify as constrained, enforcing that finality is not a one-time achievement but a permanent property.",
+  "no_regression_law": "each time the service loop publishes machine truth, all prior finality packs must still be FULLY_MAXED — regression is not acceptable once the machine body is declared final",
+  "probed_packs": [
+    "source-publish-parity must be closed",
+    "live-binary-parity must be closed",
+    "stale-overwrite-death must be FULLY_MAXED",
+    "service-authored-capital-truth must be FULLY_MAXED",
+    "live-money-printer-finality must be FULLY_MAXED"
+  ],
+  "allowed_classifications": [
+    "NO_REGRESSION_FINALITY_FULLY_MAXED",
+    "NO_REGRESSION_FINALITY_MAXED_WITH_CONSTRAINTS",
+    "NO_REGRESSION_FINALITY_STRONGER",
+    "NO_REGRESSION_FINALITY_BLOCKED_BY_ONE_EXACT_OWNER"
+  ]
+}

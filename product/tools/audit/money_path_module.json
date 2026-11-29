@@ -1,0 +1,13 @@
+[
+ "AdoptRealPositionsIntoLedger",
+ "AggressiveMakerPrice",
+ "BuildElClientOrderId",
+ "CancelUnmanageableEdgeLibraryEntryOrphans",
+ "ClampMakerPriceForPostOnly",
+ "EdgeLibraryExecutionCostBpsFor",
+ "ExecuteEdgeLibraryOrders",
+ "HasUnattributableEdgeLibraryPosition",
+ "IsMainnetBurnInArmed",
+ "PublishEdgeLibraryOwnedSymbols",
+ "RunEdgeLibraryDecisionCycle"
+]
