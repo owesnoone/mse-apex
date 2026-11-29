@@ -3,6 +3,7 @@
 | Section | Entry point |
 | --- | --- |
 | Overview & quick start | [Project README](../../README.md) |
+| Engineering report | [Historical project report — English edition](reports/project-report.md) |
 | Architecture | [System overview](architecture/system-overview.md) · [System map](architecture/system-map.md) · [Execution & config map](architecture/execution-and-config-map.md) · [Binance Vision data guide](architecture/binance-vision-historical-data-guide.md) |
 | Applications | [Trade Review](applications/trade-review.md) · [Screenshots](applications/screenshots/README.md) |
 | Verification | [Static source checks](verification/source-checks.md) · [Windows validation reports](verification/windows/README.md) |
