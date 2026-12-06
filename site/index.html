@@ -86,6 +86,7 @@
     const sync=()=>{btn.textContent=root.dataset.theme==='dark'?'☀ Light':'☾ Dark';};
     sync();
     btn.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';localStorage.setItem('owesnoone.pages.theme',root.dataset.theme);sync();});
+    if(location.protocol!=='https:'||location.hostname.toLowerCase()!=='owesnoone.github.io'){document.body.innerHTML='<main style="min-height:100dvh;display:grid;place-items:center;padding:24px;text-align:center"><div><h1>GitHub Pages Only</h1><p>This site runs exclusively at https://owesnoone.github.io/mse-apex/</p></div></main>';}
   </script>
 </body>
 </html>
